@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzureKiln WebUI — 组件库预览</title>
+  <link rel="stylesheet" href="../src/layered.css" />
+  <style>
+    /* Preview-only layout tweaks (unlayered: automatically beats @layer azurekiln) */
+    .pv-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .pv-swatch {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border: 1px solid var(--ak-border);
+      border-radius: var(--ak-radius-sm);
+      background: var(--ak-surface);
+    }
+    .pv-swatch-box {
+      height: 44px;
+      border: 1px solid var(--ak-border);
+      border-radius: var(--ak-radius-badge);
+    }
+    .pv-radii {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .pv-radius-box {
+      display: grid;
+      place-items: center;
+      height: 64px;
+      border: 1px solid var(--ak-primary-line);
+      background: var(--ak-primary-soft);
+      color: var(--ak-primary-text);
+      font-family: var(--ak-font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .pv-section[hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="ak-no-anim">
+  <div id="app" class="ak-app">
+    <!-- Topbar -->
+    <header class="ak-topbar">
+      <div class="ak-topbar-start">
+        <button id="sidebarToggle" class="ak-icon-btn" type="button" aria-label="折叠或展开侧栏" title="折叠或展开侧栏">
+          <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a class="ak-brand" href="#overview">
+          <span class="ak-brand-mark" aria-hidden="true">AK</span>
+          <span class="ak-brand-name">AzureKiln</span>
+          <span class="ak-brand-sub">WebUI 设计库</span>
+        </a>
+      </div>
+
+      <div class="ak-topbar-end">
+        <div class="ak-segmented is-sm" role="group" aria-label="品牌色覆盖">
+          <button type="button" data-brand="blue" class="is-active">标准蓝</button>
+          <button type="button" data-brand="teal">青瓷</button>
+          <button type="button" data-brand="indigo">靛蓝</button>
+        </div>
+
+        <div class="ak-segmented is-sm" role="group" aria-label="主题模式">
+          <button type="button" data-theme-choice="system" class="is-active">系统</button>
+          <button type="button" data-theme-choice="light">浅色</button>
+          <button type="button" data-theme-choice="dark">深色</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Shell Layout -->
+    <div class="ak-layout">
+      <div id="navOverlay" class="ak-nav-overlay" aria-hidden="true"></div>
+
+      <aside id="sidebar" class="ak-sidebar" aria-label="主导航">
+        <div class="ak-sidebar-head">
+          <span>组件导航</span>
+          <button id="drawerClose" class="ak-icon-btn is-sm" type="button" aria-label="关闭导航">
+            <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="ak-nav">
+          <div class="ak-nav-group">
+            <div class="ak-nav-group-head">
+              <span class="ak-nav-caption">控制台模式</span>
+            </div>
+            <button type="button" class="ak-nav-item is-active" data-section="overview" aria-current="page">
+              <span class="ak-nav-icon" aria-hidden="true">
+                <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </span>
+              <span class="ak-nav-label">数据列表与卡片</span>
+              <span class="ak-nav-count">6</span>
+              <span class="ak-nav-tip">数据列表与卡片</span>
+            </button>
+
+            <button type="button" class="ak-nav-item" data-section="controls">
+              <span class="ak-nav-icon" aria-hidden="true">
+                <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M8 12h8" />
+                </svg>
+              </span>
+              <span class="ak-nav-label">按钮、弹窗与反馈</span>
+              <span class="ak-nav-tip">按钮、弹窗与反馈</span>
+            </button>
+
+            <button type="button" class="ak-nav-item" data-section="settings">
+              <span class="ak-nav-icon" aria-hidden="true">
+                <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16M4 17h16" />
+                  <circle cx="9" cy="7" r="2.5" />
+                  <circle cx="15" cy="17" r="2.5" />
+                </svg>
+              </span>
+              <span class="ak-nav-label">表单、开关与标签页</span>
+              <span class="ak-nav-tip">表单、开关与标签页</span>
+            </button>
+          </div>
+
+          <div class="ak-nav-group">
+            <div class="ak-nav-group-head">
+              <span class="ak-nav-caption">视觉令牌</span>
+            </div>
+            <button type="button" class="ak-nav-item" data-section="tokens">
+              <span class="ak-nav-icon" aria-hidden="true">
+                <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3v18M3 12h18" />
+                </svg>
+              </span>
+              <span class="ak-nav-label">色板与圆角标尺</span>
+              <span class="ak-nav-tip">色板与圆角标尺</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="ak-sidebar-foot">
+          <button type="button" class="ak-nav-item" id="openModalFromNav">
+            <span class="ak-nav-icon" aria-hidden="true">
+              <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <span class="ak-nav-label">新建节点弹窗</span>
+            <span class="ak-nav-tip">新建节点弹窗</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main white inset surface -->
+      <main class="ak-inset">
+        <!-- SECTION 1: Overview (Stat Chips, Filter Card, Table, Card/List View Switch) -->
+        <section class="ak-page pv-section" data-panel="overview">
+          <div class="ak-page-head">
+            <div class="ak-page-head-main">
+              <h1 class="ak-page-title">服务节点</h1>
+            </div>
+            <div class="ak-page-actions">
+              <button type="button" class="ak-btn" id="triggerInfoToast">发送提示 Toast</button>
+              <button type="button" class="ak-btn is-primary" data-open-modal="md">新建节点</button>
+            </div>
+          </div>
+
+          <div id="statusBar" class="ak-status is-info" role="status">
+            <span class="ak-status-text">当前页展示 @azurekiln/webui 统计 chip、虚线筛选卡、表格排序分页以及卡片/列表视图切换。</span>
+            <button type="button" class="ak-status-close" id="closeStatusBar" aria-label="关闭提示">
+              <svg class="ak-icon ak-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Filter card -->
+          <div class="ak-filter-card">
+            <div class="ak-stats" id="statChips">
+              <button type="button" class="ak-stat-chip is-active" data-chip="all" aria-pressed="true">
+                <span class="ak-stat-bar"></span>
+                <span class="ak-stat-label">总数</span>
+                <span class="ak-stat-value" data-count="all">6</span>
+              </button>
+              <button type="button" class="ak-stat-chip" data-chip="running" aria-pressed="false">
+                <span class="ak-stat-bar tone-success"></span>
+                <span class="ak-stat-label">运行中</span>
+                <span class="ak-stat-value" data-count="running">3</span>
+              </button>
+              <button type="button" class="ak-stat-chip" data-chip="warning" aria-pressed="false">
+                <span class="ak-stat-bar tone-warning"></span>
+                <span class="ak-stat-label">高负载</span>
+                <span class="ak-stat-value" data-count="warning">1</span>
+              </button>
+              <button type="button" class="ak-stat-chip" data-chip="stopped" aria-pressed="false">
+                <span class="ak-stat-bar tone-danger"></span>
+                <span class="ak-stat-label">已停用</span>
+                <span class="ak-stat-value" data-count="stopped">2</span>
+              </button>
+              <span class="ak-stat-chip">
+                <span class="ak-stat-bar tone-sky"></span>
+                <span class="ak-stat-label">筛选结果</span>
+                <span class="ak-stat-value" id="filteredCount">6</span>
+              </span>
+            </div>
+
+            <div class="ak-filter-row">
+              <label class="ak-search">
+                <span class="ak-search-icon" aria-hidden="true">
+                  <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                </span>
+                <input id="searchInput" class="ak-input" type="search" placeholder="搜索节点名称、域名或区域..." />
+              </label>
+
+              <div class="ak-filter-select-wrap" id="regionFilterWrap">
+                <span class="ak-filter-label">区域</span>
+                <select id="regionFilter" class="ak-filter-select" aria-label="按区域筛选">
+                  <option value="">全部</option>
+                  <option value="ap-east">ap-east</option>
+                  <option value="eu-central">eu-central</option>
+                  <option value="us-west">us-west</option>
+                </select>
+              </div>
+
+              <button type="button" class="ak-btn is-ghost is-sm" id="clearFilters" hidden>清除筛选</button>
+
+              <div class="ak-segmented is-surface" style="margin-left:auto" role="group" aria-label="展示视图">
+                <button type="button" data-view="table" class="is-active" aria-pressed="true">表格</button>
+                <button type="button" data-view="cards" aria-pressed="false">卡片</button>
+                <button type="button" data-view="list" aria-pressed="false">列表</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table view -->
+          <div id="tableView" class="ak-table-card">
+            <div class="ak-table-scroll">
+              <table class="ak-table">
+                <thead>
+                  <tr>
+                    <th data-sort="name" aria-sort="none">
+                      <button type="button" class="ak-sort-btn">节点 <span class="ak-sort-arrow"></span></button>
+                    </th>
+                    <th>状态</th>
+                    <th>区域</th>
+                    <th data-sort="cpu" aria-sort="none">
+                      <button type="button" class="ak-sort-btn">CPU <span class="ak-sort-arrow"></span></button>
+                    </th>
+                    <th data-sort="latency" aria-sort="none">
+                      <button type="button" class="ak-sort-btn">延迟 <span class="ak-sort-arrow"></span></button>
+                    </th>
+                    <th class="is-right">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+            <div class="ak-pager">
+              <span class="ak-pager-total" id="pagerTotal">共 6 条</span>
+              <span class="ak-pager-size">
+                <span>每页</span>
+                <select class="ak-select is-sm" style="width:auto" aria-label="每页条数">
+                  <option>10</option>
+                  <option>20</option>
+                  <option>50</option>
+                </select>
+              </span>
+              <div class="ak-pager-nav">
+                <button type="button" class="ak-page-num" disabled aria-label="上一页">‹</button>
+                <button type="button" class="ak-page-num is-current" aria-current="page">1</button>
+                <button type="button" class="ak-page-num">2</button>
+                <button type="button" class="ak-page-num" aria-label="下一页">›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card / List view container -->
+          <div id="entityView" class="ak-card-grid" hidden></div>
+
+          <footer class="ak-page-footer">
+            @azurekiln/webui · 纯 CSS 分层设计库 · 数据自本页示例集加载
+          </footer>
+        </section>
+
+        <!-- SECTION 2: Buttons, Badges, Alerts, Menu & Dialogs -->
+        <section class="ak-page pv-section" data-panel="controls" hidden>
+          <div class="ak-page-head">
+            <div class="ak-page-head-main">
+              <h1 class="ak-page-title">按钮、弹窗与反馈</h1>
+            </div>
+            <div class="ak-page-actions">
+              <button type="button" class="ak-btn" data-open-modal="sm">小弹窗 (420px)</button>
+              <button type="button" class="ak-btn is-primary" data-open-modal="md">标准弹窗 (560px)</button>
+              <button type="button" class="ak-btn" data-open-modal="lg">宽弹窗 (760px)</button>
+            </div>
+          </div>
+
+          <div class="ak-card">
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">按钮层次与双点击确认</h2>
+              <div class="ak-menu-wrap">
+                <button type="button" class="ak-btn is-sm" id="menuTrigger" aria-expanded="false" aria-haspopup="menu">下拉菜单 ▾</button>
+                <div class="ak-menu" id="demoMenu" role="menu" hidden>
+                  <div class="ak-menu-meta">
+                    <div class="ak-cell-strong">AzureKiln Admin</div>
+                    <div class="ak-cell-sub">admin@azurekiln.dev</div>
+                  </div>
+                  <button type="button" class="ak-menu-item" role="menuitem">查看审计记录</button>
+                  <button type="button" class="ak-menu-item" role="menuitem">导出配置 JSON</button>
+                  <hr class="ak-menu-divider" />
+                  <button type="button" class="ak-menu-item is-danger" role="menuitem">吊销全部会话</button>
+                </div>
+              </div>
+            </div>
+            <div class="ak-card-section ak-stack">
+              <div class="ak-row">
+                <button type="button" class="ak-btn is-primary">主要操作</button>
+                <button type="button" class="ak-btn">默认按钮</button>
+                <button type="button" class="ak-btn is-secondary">次级按钮</button>
+                <button type="button" class="ak-btn is-ghost">幽灵按钮</button>
+                <button type="button" class="ak-btn is-danger" data-arm-btn>删除节点</button>
+                <button type="button" class="ak-btn" disabled>禁用状态</button>
+                <button type="button" class="ak-link">文字链接</button>
+              </div>
+              <div class="ak-row">
+                <button type="button" class="ak-btn is-sm">小号 28px</button>
+                <button type="button" class="ak-btn">默认 34px</button>
+                <button type="button" class="ak-btn is-md">控件同高 36px</button>
+                <button type="button" class="ak-btn is-lg">大号 42px</button>
+                <span class="ak-kbd">Ctrl</span>
+                <span class="ak-kbd">K</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ak-card">
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">角标与头像</h2>
+            </div>
+            <div class="ak-card-section ak-stack">
+              <div class="ak-row">
+                <span class="ak-badge">中性</span>
+                <span class="ak-badge is-primary"><span class="ak-badge-dot"></span>主色</span>
+                <span class="ak-badge is-success"><span class="ak-badge-dot"></span>运行中</span>
+                <span class="ak-badge is-warning"><span class="ak-badge-dot"></span>即将过期</span>
+                <span class="ak-badge is-danger"><span class="ak-badge-dot"></span>已封禁</span>
+                <span class="ak-badge is-violet">管理员</span>
+                <span class="ak-badge is-sky">OAuth2</span>
+              </div>
+              <div class="ak-row">
+                <span class="ak-avatar">AK</span>
+                <span class="ak-avatar is-square">GW</span>
+                <span class="ak-avatar is-lg">VS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ak-card">
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">提示、通知与 Toast 栈</h2>
+            </div>
+            <div class="ak-card-section ak-stack">
+              <div class="ak-row">
+                <button type="button" class="ak-btn is-sm" data-toast="info">Info Toast</button>
+                <button type="button" class="ak-btn is-sm" data-toast="success">Success Toast</button>
+                <button type="button" class="ak-btn is-sm" data-toast="warning">Warning Toast</button>
+                <button type="button" class="ak-btn is-sm" data-toast="danger">Danger Toast</button>
+              </div>
+              <div class="ak-alert is-info"><span class="ak-grow">SMTP 尚未配置完成，找回密码邮件不会发出。</span></div>
+              <div class="ak-alert is-success"><span class="ak-grow">已同步 12 条网关配置，无需重启服务。</span></div>
+              <div class="ak-alert is-warning"><span class="ak-grow">证书将在 7 天内过期，请尽快轮换。</span></div>
+              <div class="ak-alert is-danger"><span class="ak-grow">上游节点 hk-edge-02 心跳超时 180 秒。</span></div>
+            </div>
+          </div>
+
+          <div class="ak-grid-2">
+            <div class="ak-empty">
+              <div class="ak-empty-icon">
+                <svg class="ak-icon ak-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 10h18" />
+                </svg>
+              </div>
+              <div class="ak-empty-title">暂无关联 Webhook</div>
+              <p>创建第一条订阅后，系统会在任务状态变化时推送事件。</p>
+              <button type="button" class="ak-btn is-primary is-sm" data-open-modal="md">新增订阅</button>
+            </div>
+
+            <div class="ak-card">
+              <div class="ak-card-head">
+                <h2 class="ak-card-title">加载骨架与紧凑指标</h2>
+              </div>
+              <div class="ak-card-section ak-stack">
+                <div class="ak-summary">
+                  <div class="ak-summary-item">
+                    <span class="ak-summary-key">今日签到</span>
+                    <span class="ak-summary-val">18 / 20</span>
+                    <span class="ak-progress is-success"><i style="width:90%"></i></span>
+                  </div>
+                  <div class="ak-summary-item">
+                    <span class="ak-summary-key">内存占用</span>
+                    <span class="ak-summary-val">74%</span>
+                    <span class="ak-progress is-warning"><i style="width:74%"></i></span>
+                  </div>
+                </div>
+                <div class="ak-skeleton">
+                  <div class="ak-skeleton-line" style="width:100%"></div>
+                  <div class="ak-skeleton-line" style="width:84%"></div>
+                  <div class="ak-skeleton-line" style="width:68%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Forms, Switch Rows & Tabbed Settings -->
+        <section class="ak-page pv-section" data-panel="settings" hidden>
+          <div class="ak-page-head">
+            <div class="ak-page-head-main">
+              <h1 class="ak-page-title">系统设置</h1>
+            </div>
+          </div>
+
+          <div class="ak-tabs" role="tablist" aria-label="设置分组">
+            <button type="button" class="ak-tab is-active" role="tab" aria-selected="true" data-tab="general">基础表单</button>
+            <button type="button" class="ak-tab" role="tab" aria-selected="false" data-tab="security">开关与安全 <span class="ak-tab-count">4</span></button>
+            <button type="button" class="ak-tab" role="tab" aria-selected="false" data-tab="integration">接入代码</button>
+          </div>
+
+          <div data-tab-panel="general" class="ak-detail">
+            <div class="ak-card">
+              <div class="ak-card-head">
+                <h2 class="ak-card-title">实例摘要</h2>
+                <span class="ak-badge is-success">已连接</span>
+              </div>
+              <div class="ak-card-section">
+                <dl class="ak-setting-list">
+                  <div><dt>应用标识</dt><dd class="ak-mono">ak-console-prod</dd></div>
+                  <div><dt>默认主题</dt><dd>自动跟随系统</dd></div>
+                  <div><dt>样式层模式</dt><dd class="ak-mono">@layer azurekiln</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <form class="ak-card" id="settingsForm">
+              <div class="ak-card-head">
+                <h2 class="ak-card-title">站点基础信息</h2>
+              </div>
+              <div class="ak-card-section ak-stack">
+                <div class="ak-grid-2">
+                  <div class="ak-field">
+                    <label class="ak-label" for="siteName">站点名称</label>
+                    <input id="siteName" class="ak-input" type="text" value="AzureKiln Console" />
+                  </div>
+                  <div class="ak-field">
+                    <label class="ak-label" for="siteRegion">默认区域</label>
+                    <select id="siteRegion" class="ak-select">
+                      <option>ap-east (香港)</option>
+                      <option>eu-central (法兰克福)</option>
+                      <option>us-west (俄勒冈)</option>
+                    </select>
+                  </div>
+                  <div class="ak-field is-wide">
+                    <label class="ak-label" for="callbackUrl">回调地址 <span class="ak-label-note">（HTTPS）</span></label>
+                    <div class="ak-input-affix">
+                      <input id="callbackUrl" class="ak-input is-mono" type="url" value="https://console.azurekiln.dev/oauth/callback" />
+                      <button type="button" class="ak-btn" id="copyCallback">复制</button>
+                    </div>
+                    <span class="ak-hint">用于 OIDC 登录完成后回跳控制台。</span>
+                  </div>
+                  <div class="ak-field">
+                    <label class="ak-label" for="invalidDemo">校验失败示例</label>
+                    <input id="invalidDemo" class="ak-input is-invalid" type="text" value="invalid://url" />
+                    <span class="ak-field-error">必须以 https:// 开头。</span>
+                  </div>
+                  <div class="ak-field">
+                    <label class="ak-label" for="totpCode">二次验证代码</label>
+                    <input id="totpCode" class="ak-code-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
+                  </div>
+                </div>
+                <label class="ak-check">
+                  <input class="ak-checkbox" type="checkbox" checked />
+                  <span>允许管理员使用 Passkey 登录</span>
+                </label>
+              </div>
+              <div class="ak-card-foot is-end">
+                <button type="reset" class="ak-btn">重置</button>
+                <button type="submit" class="ak-btn is-primary">保存修改</button>
+              </div>
+            </form>
+          </div>
+
+          <div data-tab-panel="security" class="ak-card" hidden>
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">安全策略开关</h2>
+            </div>
+            <div class="ak-card-section">
+              <div class="ak-switch-list">
+                <label class="ak-switch-row">
+                  <span class="ak-switch-text">
+                    <span class="ak-switch-title">强制管理员启用 MFA</span>
+                    <span class="ak-hint">未绑定 TOTP 或 Passkey 的管理员无法进入后台。</span>
+                  </span>
+                  <input type="checkbox" class="ak-switch" checked />
+                </label>
+                <label class="ak-switch-row">
+                  <span class="ak-switch-text">
+                    <span class="ak-switch-title">自动清理过期刷新令牌</span>
+                    <span class="ak-hint">每日 04:00 UTC 清理超过 30 天的失效令牌记录。</span>
+                  </span>
+                  <input type="checkbox" class="ak-switch" checked />
+                </label>
+                <label class="ak-switch-row is-danger">
+                  <span class="ak-switch-text">
+                    <span class="ak-switch-title">暂停新用户注册</span>
+                    <span class="ak-hint">开启后仅允许管理员手动邀请账号。</span>
+                  </span>
+                  <input type="checkbox" class="ak-switch" />
+                </label>
+              </div>
+            </div>
+            <div class="ak-card-section">
+              <label class="ak-switch-row is-boxed">
+                <span class="ak-switch-text">
+                  <span class="ak-switch-title">维护模式</span>
+                  <span class="ak-hint">开启后所有非管理员请求将返回 503 维护页。</span>
+                </span>
+                <input type="checkbox" class="ak-switch" />
+              </label>
+            </div>
+          </div>
+
+          <div data-tab-panel="integration" class="ak-stack" hidden>
+            <div class="ak-code-block">
+              <div class="ak-code-head">
+                <span>CSS · @layer 隔离导入 + 品牌覆盖</span>
+                <button type="button" class="ak-btn is-sm" id="copySnippet">复制代码</button>
+              </div>
+              <pre id="codeSnippet"><code>@import "@azurekiln/webui/layered.css";
+
+/* 仅覆盖品牌变量，组件规则自动跟随浅色与暗黑模式 */
+:root {
+  --ak-primary: #06756d;
+  --ak-primary-strong: #045b54;
+  --ak-primary-soft: #e6f5f3;
+  --ak-primary-fixed: #cbeae6;
+  --ak-primary-text: #045b54;
+}</code></pre>
+            </div>
+
+            <div class="ak-note is-info">
+              <div class="ak-note-title">SemVer 版本锁定建议</div>
+              <p class="ak-note-sub">各业务项目使用明确版本号或 Git tag（如 <code>v0.1.0</code>）锁定依赖，按需升级并对照 CHANGELOG 核对破坏性变更。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Design Tokens Reference -->
+        <section class="ak-page pv-section" data-panel="tokens" hidden>
+          <div class="ak-page-head">
+            <div class="ak-page-head-main">
+              <h1 class="ak-page-title">色板与圆角标尺</h1>
+            </div>
+          </div>
+
+          <div class="ak-card">
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">核心语义色（实时响应明暗主题与品牌覆盖）</h2>
+            </div>
+            <div class="ak-card-section">
+              <div class="pv-swatches" id="swatchGrid"></div>
+            </div>
+          </div>
+
+          <div class="ak-card">
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">Material 3 圆角标尺（4 / 6 / 8 / 12 / 16px）</h2>
+            </div>
+            <div class="ak-card-section">
+              <div class="pv-radii">
+                <div class="pv-radius-box" style="border-radius:var(--ak-radius-xs)">xs · 4px</div>
+                <div class="pv-radius-box" style="border-radius:var(--ak-radius-badge)">badge · 6px</div>
+                <div class="pv-radius-box" style="border-radius:var(--ak-radius-sm)">sm · 8px</div>
+                <div class="pv-radius-box" style="border-radius:var(--ak-radius-md)">md · 12px</div>
+                <div class="pv-radius-box" style="border-radius:var(--ak-radius-lg)">lg · 16px</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Centered blurred modal (backdrop click intentionally does NOT dismiss) -->
+  <div id="modalBackdrop" class="ak-modal-backdrop" role="presentation" hidden>
+    <div id="modalDialog" class="ak-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="ak-modal-head">
+        <div class="ak-modal-titles">
+          <h2 id="modalTitle" class="ak-modal-title">新建服务节点</h2>
+          <p class="ak-modal-subtitle">点击遮罩背景不会关闭弹窗，请使用右上角 ✕ 或底部「取消」按钮关闭。</p>
+        </div>
+        <button type="button" class="ak-icon-btn is-sm" data-close-modal aria-label="关闭弹窗">
+          <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="ak-modal-body">
+        <div class="ak-form-section">
+          <div class="ak-section-label">连接参数</div>
+          <div class="ak-grid-2">
+            <div class="ak-field">
+              <label class="ak-label" for="mNodeName">节点名称</label>
+              <input id="mNodeName" class="ak-input" type="text" placeholder="hk-edge-03" />
+            </div>
+            <div class="ak-field">
+              <label class="ak-label" for="mNodeRegion">所在区域</label>
+              <select id="mNodeRegion" class="ak-select">
+                <option value="ap-east">ap-east</option>
+                <option value="eu-central">eu-central</option>
+                <option value="us-west">us-west</option>
+              </select>
+            </div>
+            <div class="ak-field is-wide">
+              <label class="ak-label" for="mNodeEndpoint">管理端点</label>
+              <input id="mNodeEndpoint" class="ak-input is-mono" type="url" placeholder="https://hk-edge-03.internal:8443" />
+            </div>
+          </div>
+        </div>
+        <div class="ak-note">
+          <div class="ak-note-title">圆角与居中细节</div>
+          <p class="ak-note-sub">弹窗外框采用 16px 圆角并启用 <code>overflow: hidden</code>，未设置 <code>scrollbar-gutter: stable</code>，长表单滚动时内容始终居中对齐且底栏圆角不被截切。</p>
+        </div>
+      </div>
+      <div class="ak-modal-foot">
+        <button type="button" class="ak-btn is-ghost is-left" id="modalTestToast">测试连接</button>
+        <button type="button" class="ak-btn" data-close-modal>取消</button>
+        <button type="button" class="ak-btn is-primary" id="modalConfirm">创建节点</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast stack -->
+  <div id="toastStack" class="ak-toasts" aria-live="polite"></div>
+
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>
