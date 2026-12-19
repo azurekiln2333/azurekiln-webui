@@ -44,7 +44,15 @@ export function generateBundles() {
       .map((item) => `\n/* ===== ${item.file} ===== */\n\n${item.css}\n`)
       .join("");
 
-  const layerDecl = `@layer ${layers.map((l) => `azurekiln.${l.name}`).join(", ")};\n`;
+  const layerOrder = [
+    "azurekiln.tokens",
+    "azurekiln.base",
+    "azurekiln.layout",
+    "azurekiln.components",
+    "azurekiln.icons",
+    "azurekiln.transitions"
+  ];
+  const layerDecl = `@layer ${layerOrder.join(", ")};\n`;
   const layeredBundle =
     header +
     "\n" +
@@ -53,19 +61,32 @@ export function generateBundles() {
       .map((item) => `\n@layer azurekiln.${item.name} {\n${indentBlock(item.css, 2)}\n}\n`)
       .join("");
 
-  return { flatBundle, layeredBundle };
+  const iconsCss = readFileSync(join(rootDir, "src", "icons.css"), "utf8").replace(/\r\n/g, "\n").trim();
+  const iconsBundle = `${header}\n${iconsCss}\n`;
+  const iconsLayeredBundle = `${header}\n@layer azurekiln.icons {\n${indentBlock(iconsCss, 2)}\n}\n`;
+  const iconsSprite = readFileSync(join(rootDir, "src", "icons.svg"), "utf8").replace(/\r\n/g, "\n");
+
+  return { flatBundle, layeredBundle, iconsBundle, iconsLayeredBundle, iconsSprite };
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isMain) {
   const outDir = parseOutDir(process.argv.slice(2));
-  const { flatBundle, layeredBundle } = generateBundles();
+  const { flatBundle, layeredBundle, iconsBundle, iconsLayeredBundle, iconsSprite } = generateBundles();
   mkdirSync(outDir, { recursive: true });
-  const flatPath = join(outDir, "azurekiln-webui.css");
-  const layeredPath = join(outDir, "azurekiln-webui.layered.css");
-  writeFileSync(flatPath, flatBundle, "utf8");
-  writeFileSync(layeredPath, layeredBundle, "utf8");
-  console.log(`Built ${flatPath} (${flatBundle.length} bytes)`);
-  console.log(`Built ${layeredPath} (${layeredBundle.length} bytes)`);
+
+  const outputs = [
+    ["azurekiln-webui.css", flatBundle],
+    ["azurekiln-webui.layered.css", layeredBundle],
+    ["azurekiln-webui-icons.css", iconsBundle],
+    ["azurekiln-webui-icons.layered.css", iconsLayeredBundle],
+    ["azurekiln-webui-icons.svg", iconsSprite]
+  ];
+
+  for (const [filename, content] of outputs) {
+    const outPath = join(outDir, filename);
+    writeFileSync(outPath, content, "utf8");
+    console.log(`Built ${outPath} (${content.length} bytes)`);
+  }
 }

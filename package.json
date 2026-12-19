@@ -1,6 +1,6 @@
 {
   "name": "@azurekiln/webui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic pure CSS design system and UI primitives for AzureKiln web consoles.",
   "license": "MIT",
   "type": "module",
@@ -19,6 +19,9 @@
     "./layout.css": "./src/layout.css",
     "./components.css": "./src/components.css",
     "./transitions.css": "./src/transitions.css",
+    "./icons.css": "./src/icons.css",
+    "./icons.layered.css": "./src/icons.layered.css",
+    "./icons.svg": "./src/icons.svg",
     "./package.json": "./package.json"
   },
   "files": [
@@ -49,6 +52,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "gen:icons": "node scripts/gen-icons.mjs",
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/preview-server.mjs",
