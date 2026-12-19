@@ -159,3 +159,12 @@ git push origin v0.1.0
 ```
 
 3. `.github/workflows/release.yaml` 会自动校验版本一致、运行 `npm run check`、打包 `azurekiln-webui.css` 与 `azurekiln-webui.layered.css` 并创建 GitHub Release（若已配置 `NPM_TOKEN` Secret 则同步发布 npm）。
+
+## 镜像同步（`azurekilnn/azurekiln-webui`）
+
+本仓库通过 `.github/workflows/mirror.yaml` 支持在 `main` 或 `v*.*.*` tag 推送时自动镜像到 `azurekilnn/azurekiln-webui`：
+
+1. 在 `azurekilnn` 名下创建同名空仓库 `azurekilnn/azurekiln-webui`（Public，不勾选初始化文件）。
+2. 在 `azurekilnn` 生成仅授权 `azurekilnn/azurekiln-webui` 的 Fine-grained PAT（Repository permissions → Contents: Read and write）。
+3. 将该 Token 写入主仓 `azurekiln2333/azurekiln-webui` 的 Actions Secret，命名为 `MIRROR_TOKEN`。
+
