@@ -1,0 +1,57 @@
+{
+  "name": "@azurekiln/webui",
+  "version": "0.1.0",
+  "description": "Framework-agnostic pure CSS design system and UI primitives for AzureKiln web consoles.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "style": "./src/index.css",
+  "main": "./src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css",
+    "./layered": "./src/layered.css",
+    "./layered.css": "./src/layered.css",
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./layout.css": "./src/layout.css",
+    "./components.css": "./src/components.css",
+    "./transitions.css": "./src/transitions.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azurekiln2333/azurekiln-webui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/azurekiln2333/azurekiln-webui/issues"
+  },
+  "homepage": "https://github.com/azurekiln2333/azurekiln-webui#readme",
+  "keywords": [
+    "azurekiln",
+    "css",
+    "design-system",
+    "material-3",
+    "admin-console",
+    "ui",
+    "dark-mode"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "prepack": "node scripts/check.mjs && node scripts/build.mjs"
+  }
+}
