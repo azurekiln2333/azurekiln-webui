@@ -16,7 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `src/lucide-map.json`: `LucideName -> ak-ico` mapping JSON for automated migration from `lucide-vue-next`.
 - External icon adapters in `src/base.css` for `.ak-icon*` (Lucide / inline SVG) and `.material-symbols-outlined` (aligned sizes, active-nav `FILL 1`, and optional `data-ak-icon-font="pending"` FOUT guard).
 - Interactive icon browser in `preview/` with category stat chips, Lucide alias + keyword search, size selector, and one-click CSS/SVG snippet copy.
-- Release bundle outputs for `azurekiln-webui-icons.css`, `azurekiln-webui-icons.layered.css`, `azurekiln-webui-icons.svg`, and `azurekiln-webui-lucide-map.json`.
+- Optional console primitives module (`src/console.css`, `src/console.layered.css`) and `--ak-chart-*` semantic tokens:
+  - Embedded table/card progress bars (`.ak-inline-progress`, `.ak-progress.is-sm|md|lg`), metric meters (`.ak-meter`), color-tinted `.ak-tag`, and `.ak-info-card`.
+  - Thin-ring SVG Donut (`.ak-donut`) and Line chart (`.ak-line-chart`) primitives.
+  - Log viewer (`.ak-log-viewer`), Monaco editor frame (`.ak-editor-frame`), Terminal frame (`.ak-terminal-frame`), Omni search spotlight (`.ak-omni-*`), sticky config save bar (`.ak-save-bar`), responsive config items (`.ak-config-item`), and reveal-once secret box (`.ak-reveal-once`).
+- Automatic mirror workflow (`.github/workflows/mirror.yaml`) to sync `main` and SemVer tags to `azurekilnn/azurekiln-webui` when `MIRROR_TOKEN` is configured.
+- Release bundle outputs for `azurekiln-webui-console.css`, `azurekiln-webui-console.layered.css`, `azurekiln-webui-icons.css`, `azurekiln-webui-icons.layered.css`, `azurekiln-webui-icons.svg`, and `azurekiln-webui-lucide-map.json`.
 
 ### Fixed
 

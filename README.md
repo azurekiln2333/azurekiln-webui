@@ -21,6 +21,8 @@ src/
 ├── transitions.css    # 层 5：通用过渡动画（兼容 Vue <Transition name="ak-*">）与减弱动效处理
 ├── index.css          # 标准总入口
 ├── layered.css        # @layer azurekiln 总入口（防止宿主覆盖冲突）
+├── console.css        # 按需控制台原语：内嵌进度条、细环 Donut/折线图、日志/Monaco/终端框、Omni 搜索、吸顶保存栏
+├── console.layered.css# @layer azurekiln.console 分层入口
 ├── icons.css          # 按需图标包：112 个 gateway-checkin 同款 24px 实心图标（纯 CSS mask-image）
 ├── icons.layered.css  # @layer azurekiln.icons 分层图标入口
 ├── icons.svg          # 同一份源生成的 SVG Sprite 图标集
@@ -53,6 +55,7 @@ npm install @azurekiln/webui@0.2.0
 
 - `azurekiln-webui.css`（标准单文件）
 - `azurekiln-webui.layered.css`（带 `@layer azurekiln.*` 的单文件）
+- `azurekiln-webui-console.css` / `azurekiln-webui-console.layered.css`（按需控制台原语模块）
 - `azurekiln-webui-icons.css` / `azurekiln-webui-icons.layered.css` / `azurekiln-webui-icons.svg` / `azurekiln-webui-lucide-map.json`（按需实心图标包与 Lucide 映射）
 
 ```html
@@ -66,7 +69,8 @@ npm install @azurekiln/webui@0.2.0
 
 ```css
 @import "@azurekiln/webui/layered.css";
-@import "@azurekiln/webui/icons.layered.css"; /* 可选：内置 112 个实心图标 */
+@import "@azurekiln/webui/console.layered.css"; /* 可选：图表、日志、终端、Omni 搜索、吸顶保存栏 */
+@import "@azurekiln/webui/icons.layered.css";   /* 可选：内置 112 个实心图标 */
 ```
 
 ### 方式 B：标准总入口

@@ -91,6 +91,17 @@
   --ak-code-ink: #e3ebf7;
   --ak-code-border: #1e3252;
 
+  /* ---------- Charts (auto-inherit light & dark semantic tokens) ---------- */
+  --ak-chart-primary: var(--ak-primary);
+  --ak-chart-success: var(--ak-success);
+  --ak-chart-warning: var(--ak-warning);
+  --ak-chart-danger: var(--ak-danger);
+  --ak-chart-violet: var(--ak-violet);
+  --ak-chart-sky: var(--ak-sky);
+  --ak-chart-idle: var(--ak-border-strong);
+  --ak-chart-grid: var(--ak-border);
+  --ak-chart-track: var(--ak-surface-3);
+
   /* ---------- Controls & Scrollbars ---------- */
   --ak-switch-track: #c5cfdf;
   --ak-checkbox-border: #9aa6bd;

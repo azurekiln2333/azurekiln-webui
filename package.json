@@ -18,6 +18,8 @@
     "./base.css": "./src/base.css",
     "./layout.css": "./src/layout.css",
     "./components.css": "./src/components.css",
+    "./console.css": "./src/console.css",
+    "./console.layered.css": "./src/console.layered.css",
     "./transitions.css": "./src/transitions.css",
     "./icons.css": "./src/icons.css",
     "./icons.layered.css": "./src/icons.layered.css",

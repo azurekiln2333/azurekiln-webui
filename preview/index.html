@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AzureKiln WebUI — 组件与图标预览</title>
   <link rel="stylesheet" href="../src/layered.css" />
+  <link rel="stylesheet" href="../src/console.layered.css" />
   <link rel="stylesheet" href="../src/icons.layered.css" />
   <style>
     /* Preview-only layout tweaks (unlayered: automatically beats @layer azurekiln) */
@@ -100,6 +101,14 @@
         </a>
       </div>
 
+      <div class="ak-topbar-center">
+        <button type="button" id="omniTrigger" class="ak-omni-trigger">
+          <i class="ak-ico ak-ico-search" aria-hidden="true"></i>
+          <span>搜索节点、图标或页面...</span>
+          <span class="ak-kbd">Ctrl K</span>
+        </button>
+      </div>
+
       <div class="ak-topbar-end">
         <div class="ak-segmented is-sm" role="group" aria-label="品牌色覆盖">
           <button type="button" data-brand="blue" class="is-active">标准蓝</button>
@@ -143,6 +152,12 @@
               <span class="ak-nav-icon" aria-hidden="true"><i class="ak-ico ak-ico-zap"></i></span>
               <span class="ak-nav-label">按钮、弹窗与反馈</span>
               <span class="ak-nav-tip">按钮、弹窗与反馈</span>
+            </button>
+
+            <button type="button" class="ak-nav-item" data-section="console">
+              <span class="ak-nav-icon" aria-hidden="true"><i class="ak-ico ak-ico-bar-chart"></i></span>
+              <span class="ak-nav-label">图表、日志与终端</span>
+              <span class="ak-nav-tip">图表、日志与终端</span>
             </button>
 
             <button type="button" class="ak-nav-item" data-section="settings">
@@ -432,6 +447,136 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2.5: Console Primitives (Thin Donut, Line Chart, Meters, Logs, Terminal, Sticky Save Bar) -->
+        <section class="ak-page pv-section" data-panel="console" hidden>
+          <div class="ak-page-head">
+            <div class="ak-page-head-main">
+              <h1 class="ak-page-title">图表、日志与终端</h1>
+            </div>
+            <div class="ak-page-actions">
+              <button type="button" class="ak-btn" id="openOmniBtn"><i class="ak-ico ak-ico-search" aria-hidden="true"></i> 打开聚焦搜索</button>
+            </div>
+          </div>
+
+          <div class="ak-grid-2">
+            <!-- Thin-ring Donut Chart -->
+            <div class="ak-chart-card">
+              <div class="ak-chart-head">
+                <h2 class="ak-chart-title">容器运行分布（细圆环 Donut）</h2>
+                <span class="ak-chart-unit">共 24 个容器</span>
+              </div>
+              <div class="ak-donut">
+                <div class="ak-donut-svg-wrap">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ak-donut-track" cx="60" cy="60" r="46" />
+                    <circle class="ak-donut-seg" cx="60" cy="60" r="46" stroke="var(--ak-chart-success)" stroke-dasharray="216 289" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+                    <circle class="ak-donut-seg" cx="60" cy="60" r="46" stroke="var(--ak-chart-warning)" stroke-dasharray="36 289" stroke-dashoffset="-216" transform="rotate(-90 60 60)" />
+                    <circle class="ak-donut-seg" cx="60" cy="60" r="46" stroke="var(--ak-chart-danger)" stroke-dasharray="24 289" stroke-dashoffset="-252" transform="rotate(-90 60 60)" />
+                  </svg>
+                  <div class="ak-donut-center">
+                    <span class="ak-donut-total">24</span>
+                    <span class="ak-donut-label">容器</span>
+                  </div>
+                </div>
+                <ul class="ak-donut-legend">
+                  <li><button type="button"><span class="ak-swatch" style="--ak-seg-color:var(--ak-chart-success)"></span><span class="ak-donut-legend-label">运行中</span><span class="ak-donut-legend-val">18</span><span class="ak-donut-legend-pct">75%</span></button></li>
+                  <li><button type="button"><span class="ak-swatch" style="--ak-seg-color:var(--ak-chart-warning)"></span><span class="ak-donut-legend-label">重启中</span><span class="ak-donut-legend-val">3</span><span class="ak-donut-legend-pct">13%</span></button></li>
+                  <li><button type="button"><span class="ak-swatch" style="--ak-seg-color:var(--ak-chart-danger)"></span><span class="ak-donut-legend-label">异常退出</span><span class="ak-donut-legend-val">2</span><span class="ak-donut-legend-pct">8%</span></button></li>
+                  <li><button type="button"><span class="ak-swatch" style="--ak-seg-color:var(--ak-chart-idle)"></span><span class="ak-donut-legend-label">已停止</span><span class="ak-donut-legend-val">1</span><span class="ak-donut-legend-pct">4%</span></button></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="ak-chart-card">
+              <div class="ak-chart-head">
+                <h2 class="ak-chart-title">节点资源趋势（Line Chart）</h2>
+                <span class="ak-chart-unit">近 6 小时 · %</span>
+              </div>
+              <div class="ak-line-chart">
+                <div class="ak-line-svg-wrap" style="height:140px">
+                  <svg viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="ak-line-grid" x1="0" y1="20" x2="360" y2="20" />
+                    <line class="ak-line-grid" x1="0" y1="60" x2="360" y2="60" />
+                    <line class="ak-line-grid" x1="0" y1="100" x2="360" y2="100" />
+                    <polyline class="ak-line-path" stroke="var(--ak-chart-primary)" points="0,84 60,72 120,76 180,48 240,56 300,38 360,44" />
+                    <polyline class="ak-line-path" stroke="var(--ak-chart-success)" points="0,92 60,88 120,82 180,74 240,70 300,66 360,64" />
+                  </svg>
+                </div>
+                <ul class="ak-line-legend">
+                  <li><button type="button"><span class="ak-swatch" style="--ak-seg-color:var(--ak-chart-primary)"></span> CPU 平均 42%</button></li>
+                  <li><button type="button"><span class="ak-swatch" style="--ak-seg-color:var(--ak-chart-success)"></span> 内存平均 58%</button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Meters & Tags -->
+          <div class="ak-card">
+            <div class="ak-card-head">
+              <h2 class="ak-card-title">指标进度条（.ak-meter / .ak-inline-progress）与资源标签</h2>
+              <div class="ak-row">
+                <span class="ak-tag" style="--ak-tag-color:var(--ak-primary)"><span class="ak-tag-dot"></span>prod-hk</span>
+                <span class="ak-tag" style="--ak-tag-color:var(--ak-success)"><span class="ak-tag-dot"></span>swarm-manager</span>
+                <span class="ak-tag" style="--ak-tag-color:var(--ak-violet)"><span class="ak-tag-dot"></span>auto-sync</span>
+              </div>
+            </div>
+            <div class="ak-card-section ak-grid-3">
+              <div class="ak-meter">
+                <div class="ak-meter-head"><span class="ak-meter-label"><i class="ak-ico ak-ico-cpu is-sm" aria-hidden="true"></i> CPU</span><span class="ak-meter-value">38%</span></div>
+                <span class="ak-progress is-md"><i style="width:38%"></i></span>
+                <span class="ak-meter-sub">4 / 16 vCPU · 负载 1.42</span>
+              </div>
+              <div class="ak-meter">
+                <div class="ak-meter-head"><span class="ak-meter-label"><i class="ak-ico ak-ico-memory is-sm" aria-hidden="true"></i> 内存</span><span class="ak-meter-value">74%</span></div>
+                <span class="ak-progress is-md is-warning"><i style="width:74%"></i></span>
+                <span class="ak-meter-sub">23.7 / 32.0 GiB</span>
+              </div>
+              <div class="ak-meter">
+                <div class="ak-meter-head"><span class="ak-meter-label"><i class="ak-ico ak-ico-hard-drive is-sm" aria-hidden="true"></i> 磁盘</span><span class="ak-meter-value">89%</span></div>
+                <span class="ak-progress is-md is-danger"><i style="width:89%"></i></span>
+                <span class="ak-meter-sub">445 / 500 GiB · /var/lib/docker</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Log Viewer & Terminal Frame -->
+          <div class="ak-grid-2">
+            <div class="ak-log-viewer">
+              <div class="ak-log-actions">
+                <button type="button" class="ak-btn is-sm" id="copyLogDemo"><i class="ak-ico ak-ico-copy" aria-hidden="true"></i> 复制日志</button>
+              </div>
+              <div class="ak-log-scroll">
+                <pre><span class="ak-log-line">2026-12-20T05:10:01Z INFO  komodo-core: synced stack gateway-prod (rev 4f046f8)</span>
+<span class="ak-log-line">2026-12-20T05:10:03Z INFO  server/hk-gateway-01: healthcheck passed (18ms)</span>
+<span class="ak-log-line">2026-12-20T05:10:05Z WARN  server/hk-gateway-02: cpu load 86% > threshold 85%</span>
+<span class="ak-log-line">2026-12-20T05:10:09Z INFO  resource-sync: 0 pending drift detected</span></pre>
+              </div>
+            </div>
+
+            <div class="ak-terminal-frame">
+              <div class="ak-terminal-host ak-mono ak-small">
+                <div class="ak-muted">$ docker ps --format "table {{.Names}}\t{{.Status}}"</div>
+                <div>vaultsso-web &nbsp;&nbsp;&nbsp;&nbsp; Up 14 days (healthy)</div>
+                <div>gateway-checkin &nbsp; Up 6 days (healthy)</div>
+                <div>komodo-periphery &nbsp; Up 21 days (healthy)</div>
+              </div>
+              <div class="ak-terminal-status">
+                <span class="ak-badge is-success"><span class="ak-badge-dot"></span>已连接</span>
+                <span class="ak-mono">hk-gateway-01 · bash</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Save Bar demo -->
+          <div class="ak-save-bar">
+            <span class="ak-dirty-note">有 2 项未保存的配置修改</span>
+            <span class="ak-spacer"></span>
+            <button type="button" class="ak-btn is-sm" id="resetSaveBar">还原</button>
+            <button type="button" class="ak-btn is-sm is-primary" id="applySaveBar"><i class="ak-ico ak-ico-save" aria-hidden="true"></i> 保存配置</button>
           </div>
         </section>
 
@@ -738,6 +883,26 @@
         <button type="button" class="ak-btn is-ghost is-left" id="modalTestToast">测试连接</button>
         <button type="button" class="ak-btn" data-close-modal>取消</button>
         <button type="button" class="ak-btn is-primary" id="modalConfirm">创建节点</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Omni Search Spotlight Modal -->
+  <div id="omniBackdrop" class="ak-omni-backdrop" role="presentation" hidden>
+    <div class="ak-omni-panel" role="dialog" aria-modal="true" aria-label="快速跳转">
+      <div class="ak-omni-input-row">
+        <i class="ak-ico ak-ico-search" aria-hidden="true"></i>
+        <input id="omniInput" class="ak-omni-input" type="search" placeholder="输入页面名称快速跳转..." />
+        <button type="button" class="ak-icon-btn is-sm" id="closeOmni" aria-label="关闭搜索">
+          <i class="ak-ico ak-ico-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ak-omni-list" id="omniList">
+        <div class="ak-omni-group">页面导航</div>
+        <button type="button" class="ak-omni-item is-active" data-omni-go="overview"><i class="ak-ico ak-ico-server" aria-hidden="true"></i><span class="ak-omni-item-title">数据列表与卡片</span><span class="ak-omni-item-kind">视图</span></button>
+        <button type="button" class="ak-omni-item" data-omni-go="console"><i class="ak-ico ak-ico-bar-chart" aria-hidden="true"></i><span class="ak-omni-item-title">图表、日志与终端</span><span class="ak-omni-item-kind">控制台原语</span></button>
+        <button type="button" class="ak-omni-item" data-omni-go="icons"><i class="ak-ico ak-ico-grid" aria-hidden="true"></i><span class="ak-omni-item-title">实心图标库 (112)</span><span class="ak-omni-item-kind">视觉资产</span></button>
+        <button type="button" class="ak-omni-item" data-omni-go="settings"><i class="ak-ico ak-ico-settings" aria-hidden="true"></i><span class="ak-omni-item-title">表单、开关与标签页</span><span class="ak-omni-item-kind">设置</span></button>
       </div>
     </div>
   </div>

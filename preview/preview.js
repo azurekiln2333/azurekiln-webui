@@ -296,7 +296,12 @@ function renderNodes() {
             </td>
             <td><span class="ak-badge ${s.cls}"><span class="ak-badge-dot"></span>${s.label}</span></td>
             <td><span class="ak-mono">${n.region}</span></td>
-            <td class="is-numeric">${n.cpu}%</td>
+            <td>
+              <span class="ak-inline-progress">
+                <span class="ak-progress is-sm ${n.cpu >= 80 ? "is-warning" : ""}"><i style="width:${n.cpu}%"></i></span>
+                <span class="ak-inline-progress-val">${n.cpu}%</span>
+              </span>
+            </td>
             <td class="is-numeric">${n.latency ? `${n.latency} ms` : "—"}</td>
             <td class="is-right">
               <div class="ak-row-actions">
@@ -522,6 +527,55 @@ document.getElementById("modalTestToast").addEventListener("click", () => {
 document.getElementById("modalConfirm").addEventListener("click", () => {
   closeModal();
   showToast("已提交新节点配置", "success");
+});
+
+// ---------- Omni spotlight & console demo ----------
+const omniBackdropEl = document.getElementById("omniBackdrop");
+const omniInputEl = document.getElementById("omniInput");
+
+function openOmni() {
+  omniBackdropEl.hidden = false;
+  omniInputEl.value = "";
+  omniInputEl.focus();
+}
+
+function closeOmni() {
+  omniBackdropEl.hidden = true;
+}
+
+document.getElementById("omniTrigger")?.addEventListener("click", openOmni);
+document.getElementById("openOmniBtn")?.addEventListener("click", openOmni);
+document.getElementById("closeOmni")?.addEventListener("click", closeOmni);
+omniBackdropEl?.addEventListener("click", (e) => {
+  if (e.target === omniBackdropEl) closeOmni();
+});
+
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (omniBackdropEl.hidden) openOmni();
+    else closeOmni();
+  } else if (e.key === "Escape" && !omniBackdropEl.hidden) {
+    closeOmni();
+  }
+});
+
+document.querySelectorAll("[data-omni-go]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.omniGo;
+    document.querySelector(`[data-section="${target}"]`)?.click();
+    closeOmni();
+  });
+});
+
+document.getElementById("copyLogDemo")?.addEventListener("click", () => {
+  showToast("已复制日志片段", "info");
+});
+document.getElementById("resetSaveBar")?.addEventListener("click", () => {
+  showToast("已还原未保存配置", "warning");
+});
+document.getElementById("applySaveBar")?.addEventListener("click", () => {
+  showToast("控制台配置已保存", "success");
 });
 
 // ---------- Icon browser ----------

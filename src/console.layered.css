@@ -1,0 +1,7 @@
+/*
+ * @azurekiln/webui — Layered Console Primitives (@layer azurekiln.console)
+ */
+
+@layer azurekiln.console;
+
+@import "./console.css" layer(azurekiln.console);
