@@ -16,7 +16,15 @@ const srcDir = join(rootDir, "src");
 const pkg = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
 
 const expectedLayers = ["tokens.css", "base.css", "layout.css", "components.css", "transitions.css"];
-const allSrcFiles = [...expectedLayers, "index.css", "layered.css", "icons.css", "icons.layered.css"];
+const allSrcFiles = [
+  ...expectedLayers,
+  "index.css",
+  "layered.css",
+  "console.css",
+  "console.layered.css",
+  "icons.css",
+  "icons.layered.css"
+];
 
 const errors = [];
 
@@ -228,9 +236,20 @@ for (const [relPath, expected] of generatedSyncPairs) {
 
 // 8. Verify in-memory bundle generation succeeds and stays well-formed
 try {
-  const { flatBundle, layeredBundle, iconsBundle, iconsLayeredBundle, iconsSprite, lucideMap } = generateBundles();
+  const {
+    flatBundle,
+    layeredBundle,
+    consoleBundle,
+    consoleLayeredBundle,
+    iconsBundle,
+    iconsLayeredBundle,
+    iconsSprite,
+    lucideMap
+  } = generateBundles();
   if (flatBundle.length < 1000) fail("generated flat bundle unexpectedly small");
   if (layeredBundle.length < 1000) fail("generated layered bundle unexpectedly small");
+  if (consoleBundle.length < 1000) fail("generated console bundle unexpectedly small");
+  if (consoleLayeredBundle.length < 1000) fail("generated layered console bundle unexpectedly small");
   if (iconsBundle.length < 1000) fail("generated icons bundle unexpectedly small");
   if (iconsLayeredBundle.length < 1000) fail("generated layered icons bundle unexpectedly small");
   if (!iconsSprite.includes("<symbol id=\"ak-search\"")) fail("generated icons SVG sprite missing symbols");
@@ -238,6 +257,8 @@ try {
   if (Object.keys(parsedLucide).length < 95) fail("lucide-map.json unexpectedly small");
   checkBalancedDelimiters("bundle:azurekiln-webui.css", flatBundle);
   checkBalancedDelimiters("bundle:azurekiln-webui.layered.css", layeredBundle);
+  checkBalancedDelimiters("bundle:azurekiln-webui-console.css", consoleBundle);
+  checkBalancedDelimiters("bundle:azurekiln-webui-console.layered.css", consoleLayeredBundle);
   checkBalancedDelimiters("bundle:azurekiln-webui-icons.css", iconsBundle);
   checkBalancedDelimiters("bundle:azurekiln-webui-icons.layered.css", iconsLayeredBundle);
   if (!layeredBundle.includes("@layer azurekiln.tokens")) {

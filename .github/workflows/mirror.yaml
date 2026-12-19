@@ -1,0 +1,33 @@
+name: Mirror to azurekilnn
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+
+concurrency:
+  group: mirror-azurekilnn
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync main and SemVer tags to azurekilnn/azurekiln-webui
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          if [ -z "${MIRROR_TOKEN}" ]; then
+            echo "MIRROR_TOKEN secret is not configured; skipping mirror to azurekilnn/azurekiln-webui."
+            exit 0
+          fi
+          git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/azurekilnn/azurekiln-webui.git"
+          git push --force mirror refs/heads/main:refs/heads/main
+          git push mirror --tags

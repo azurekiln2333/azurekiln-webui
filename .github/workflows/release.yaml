@@ -37,7 +37,7 @@ jobs:
           mkdir -p /tmp/ak-pack
           npm pack --pack-destination /tmp/ak-pack
           mv /tmp/ak-pack/*.tgz dist/
-          (cd dist && sha256sum azurekiln-webui.css azurekiln-webui.layered.css azurekiln-webui-icons.css azurekiln-webui-icons.layered.css azurekiln-webui-icons.svg azurekiln-webui-lucide-map.json *.tgz > SHA256SUMS.txt)
+          (cd dist && sha256sum azurekiln-webui.css azurekiln-webui.layered.css azurekiln-webui-console.css azurekiln-webui-console.layered.css azurekiln-webui-icons.css azurekiln-webui-icons.layered.css azurekiln-webui-icons.svg azurekiln-webui-lucide-map.json *.tgz > SHA256SUMS.txt)
 
       - name: Create GitHub Release
         env:
@@ -46,6 +46,8 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             dist/azurekiln-webui.css \
             dist/azurekiln-webui.layered.css \
+            dist/azurekiln-webui-console.css \
+            dist/azurekiln-webui-console.layered.css \
             dist/azurekiln-webui-icons.css \
             dist/azurekiln-webui-icons.layered.css \
             dist/azurekiln-webui-icons.svg \

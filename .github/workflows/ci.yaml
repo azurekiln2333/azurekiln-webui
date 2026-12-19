@@ -47,6 +47,8 @@ jobs:
           npm run build
           test -s dist/azurekiln-webui.css
           test -s dist/azurekiln-webui.layered.css
+          test -s dist/azurekiln-webui-console.css
+          test -s dist/azurekiln-webui-console.layered.css
           test -s dist/azurekiln-webui-icons.css
           test -s dist/azurekiln-webui-icons.layered.css
           test -s dist/azurekiln-webui-icons.svg
