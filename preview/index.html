@@ -159,7 +159,7 @@
             <button type="button" class="ak-nav-item" data-section="icons">
               <span class="ak-nav-icon" aria-hidden="true"><i class="ak-ico ak-ico-grid"></i></span>
               <span class="ak-nav-label">实心图标库</span>
-              <span class="ak-nav-count" id="navIconCount">60</span>
+              <span class="ak-nav-count" id="navIconCount">112</span>
               <span class="ak-nav-tip">实心图标库</span>
             </button>
 
@@ -603,7 +603,7 @@
               <button type="button" class="ak-stat-chip is-active" data-ico-cat="all" aria-pressed="true">
                 <span class="ak-stat-bar"></span>
                 <span class="ak-stat-label">全部</span>
-                <span class="ak-stat-value" id="icoCountAll">60</span>
+                <span class="ak-stat-value" id="icoCountAll">112</span>
               </button>
               <button type="button" class="ak-stat-chip" data-ico-cat="action" aria-pressed="false">
                 <span class="ak-stat-bar tone-primary"></span>
@@ -625,9 +625,14 @@
                 <span class="ak-stat-label">安全与账号</span>
                 <span class="ak-stat-value" id="icoCountSec">0</span>
               </button>
+              <button type="button" class="ak-stat-chip" data-ico-cat="devops" aria-pressed="false">
+                <span class="ak-stat-bar tone-danger"></span>
+                <span class="ak-stat-label">运维与资源</span>
+                <span class="ak-stat-value" id="icoCountDevops">0</span>
+              </button>
               <button type="button" class="ak-stat-chip" data-ico-cat="system" aria-pressed="false">
                 <span class="ak-stat-bar tone-warning"></span>
-                <span class="ak-stat-label">系统与业务</span>
+                <span class="ak-stat-label">文件与业务</span>
                 <span class="ak-stat-value" id="icoCountSys">0</span>
               </button>
               <button type="button" class="ak-stat-chip" data-ico-cat="theme" aria-pressed="false">
@@ -640,7 +645,7 @@
             <div class="ak-filter-row">
               <label class="ak-search">
                 <span class="ak-search-icon" aria-hidden="true"><i class="ak-ico ak-ico-search"></i></span>
-                <input id="iconSearchInput" class="ak-input" type="search" placeholder="搜索图标名或中文关键词（如 删除、安全、折叠）..." />
+                <input id="iconSearchInput" class="ak-input" type="search" placeholder="搜索图标名、Lucide 名（如 Trash2）或中文关键词..." />
               </label>
               <span class="ak-muted ak-small">点击任意图标卡片即复制对应标签</span>
             </div>
@@ -649,8 +654,8 @@
           <div id="iconGrid" class="pv-icon-grid"></div>
 
           <div class="ak-note">
-            <div class="ak-note-title">同时兼容外部图标库</div>
-            <p class="ak-note-sub">除内置 60 个 gateway-checkin 风格实心图标外，<code>base.css</code> 已内置 <code>.ak-icon</code>（Lucide / 内联 SVG）与 <code>.material-symbols-outlined</code>（含导航激活态自动切换 <code>FILL 1</code> 与 <code>html[data-ak-icon-font="pending"]</code> 防闪烁保护）。</p>
+            <div class="ak-note-title">全覆盖 gateway-checkin + komodo-panel + 外部图标库</div>
+            <p class="ak-note-sub">除内置 112 个 gateway-checkin 风格实心图标（附 <code>@azurekiln/webui/lucide-map.json</code> 映射表）外，<code>base.css</code> 已内置 <code>.ak-icon</code>（Lucide / 内联 SVG）与 <code>.material-symbols-outlined</code>（含导航激活态自动切换 <code>FILL 1</code> 与 <code>html[data-ak-icon-font="pending"]</code> 防闪烁保护）。</p>
           </div>
         </section>
 
