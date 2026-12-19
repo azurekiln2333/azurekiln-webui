@@ -14,13 +14,16 @@ AzureKiln 跨项目共享的框架无关纯 CSS 设计系统与后台 UI 基础�
 
 ```
 src/
-├── tokens.css       # 层 1：设计令牌、明暗双声明与品牌覆盖变量
-├── base.css         # 层 2：低特异度 Reset (:where)、排版、滚动条与轻量辅助类
-├── layout.css       # 层 3：new-api 风格内嵌侧栏外壳、折叠动画、抽屉与页面骨架
-├── components.css   # 层 4：按钮、表单、开关、统计 chip、筛选卡、表格、卡片/列表切换、弹窗、角标、提示、Toast、标签页
-├── transitions.css  # 层 5：通用过渡动画（兼容 Vue <Transition name="ak-*">）与减弱动效处理
-├── index.css        # 标准总入口
-└── layered.css      # @layer azurekiln 总入口（防止宿主覆盖冲突）
+├── tokens.css         # 层 1：设计令牌、明暗双声明与品牌覆盖变量
+├── base.css           # 层 2：低特异度 Reset (:where)、排版、滚动条、外部图标适配与轻量辅助类
+├── layout.css         # 层 3：new-api 风格内嵌侧栏外壳、折叠动画、抽屉与页面骨架
+├── components.css     # 层 4：按钮、表单、开关、统计 chip、筛选卡、表格、卡片/列表切换、弹窗、角标、提示、Toast、标签页
+├── transitions.css    # 层 5：通用过渡动画（兼容 Vue <Transition name="ak-*">）与减弱动效处理
+├── index.css          # 标准总入口
+├── layered.css        # @layer azurekiln 总入口（防止宿主覆盖冲突）
+├── icons.css          # 按需图标包：60 个 gateway-checkin 同款 24px 实心图标（纯 CSS mask-image）
+├── icons.layered.css  # @layer azurekiln.icons 分层图标入口
+└── icons.svg          # 同一份源生成的 SVG Sprite 图标集
 ```
 
 ## 安装与版本锁定（SemVer）
@@ -32,7 +35,7 @@ src/
 ```json
 {
   "dependencies": {
-    "@azurekiln/webui": "github:azurekiln2333/azurekiln-webui#v0.1.0"
+    "@azurekiln/webui": "github:azurekiln2333/azurekiln-webui#v0.2.0"
   }
 }
 ```
@@ -40,7 +43,7 @@ src/
 ### 2. 通过 npm registry（发布后）
 
 ```bash
-npm install @azurekiln/webui@0.1.0
+npm install @azurekiln/webui@0.2.0
 ```
 
 ### 3. 无构建纯 HTML 项目
@@ -49,9 +52,11 @@ npm install @azurekiln/webui@0.1.0
 
 - `azurekiln-webui.css`（标准单文件）
 - `azurekiln-webui.layered.css`（带 `@layer azurekiln.*` 的单文件）
+- `azurekiln-webui-icons.css` / `azurekiln-webui-icons.layered.css` / `azurekiln-webui-icons.svg`（按需实心图标包）
 
 ```html
 <link rel="stylesheet" href="/vendor/azurekiln-webui.layered.css" />
+<link rel="stylesheet" href="/vendor/azurekiln-webui-icons.layered.css" />
 ```
 
 ## 引入方式
@@ -60,12 +65,14 @@ npm install @azurekiln/webui@0.1.0
 
 ```css
 @import "@azurekiln/webui/layered.css";
+@import "@azurekiln/webui/icons.layered.css"; /* 可选：内置 60 个实心图标 */
 ```
 
 ### 方式 B：标准总入口
 
 ```css
 @import "@azurekiln/webui";
+@import "@azurekiln/webui/icons.css"; /* 可选 */
 ```
 
 ### 方式 C：按层按需引入
@@ -75,6 +82,27 @@ npm install @azurekiln/webui@0.1.0
 @import "@azurekiln/webui/base.css";
 @import "@azurekiln/webui/components.css";
 ```
+
+## 图标体系（内置实心包 + 外部图标库兼容）
+
+### 1. 内置实心图标包（gateway-checkin 风格，60 个高频图标）
+
+零字体文件、零外网依赖，通过 `currentColor` 自动跟随明暗主题与品牌色：
+
+```html
+<!-- CSS Mask 方式（需引入 icons.css 或 icons.layered.css） -->
+<i class="ak-ico ak-ico-search" aria-hidden="true"></i>
+<i class="ak-ico ak-ico-loader ak-spin" aria-hidden="true"></i>
+<!-- 尺寸：默认 16px | .is-sm 14px | .is-lg 20px | .is-xl 24px（在按钮/导航/角标内自动适配） -->
+
+<!-- SVG Sprite 方式（使用 icons.svg） -->
+<svg class="ak-icon" aria-hidden="true"><use href="/icons.svg#ak-shield-check" /></svg>
+```
+
+### 2. 外部图标库适配（Lucide / Material Symbols）
+
+- **内联 SVG / Lucide**：加 `.ak-icon`（16px）、`.ak-icon-sm`（14px）、`.ak-icon-lg`（20px）、`.ak-icon-xl`（24px）。
+- **Material Symbols Outlined**：`base.css` 内置尺寸与对齐适配，激活导航项自动切换 `FILL 1`；若需防止字体加载前闪烁，先在 `<html>` 上加 `data-ak-icon-font="pending"`，字体就绪后移除即可。
 
 ## 明暗主题与品牌覆盖
 
