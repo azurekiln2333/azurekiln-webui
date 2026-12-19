@@ -5,6 +5,22 @@ All notable changes to `@azurekiln/webui` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-20
+
+### Added
+
+- Optional built-in solid icon pack (60 icons on a 24px grid matching `azurekiln-gateway-checkin` style), generated from a single source (`scripts/icons-data.mjs`):
+  - `src/icons.css`: pure CSS `mask-image` icons (`.ak-ico.ak-ico-*`) inheriting `currentColor` with auto-sizing inside buttons, nav items, and badges.
+  - `src/icons.layered.css`: `@layer azurekiln.icons` entrypoint.
+  - `src/icons.svg`: matching SVG sprite sheet (`#ak-*`).
+- External icon adapters in `src/base.css` for `.ak-icon*` (Lucide / inline SVG) and `.material-symbols-outlined` (aligned sizes, active-nav `FILL 1`, and optional `data-ak-icon-font="pending"` FOUT guard).
+- Interactive icon browser in `preview/` with category stat chips, keyword search, size selector, and one-click CSS/SVG snippet copy.
+- Release bundle outputs for `azurekiln-webui-icons.css`, `azurekiln-webui-icons.layered.css`, and `azurekiln-webui-icons.svg`.
+
+### Fixed
+
+- Preview server root route (`/`) now redirects cleanly to `/preview/` so relative module and asset paths resolve reliably.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

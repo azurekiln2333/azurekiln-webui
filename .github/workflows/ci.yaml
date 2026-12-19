@@ -34,6 +34,8 @@ jobs:
         run: |
           node --check scripts/build.mjs
           node --check scripts/check.mjs
+          node --check scripts/gen-icons.mjs
+          node --check scripts/icons-data.mjs
           node --check scripts/preview-server.mjs
           node --check preview/preview.js
 
@@ -45,3 +47,6 @@ jobs:
           npm run build
           test -s dist/azurekiln-webui.css
           test -s dist/azurekiln-webui.layered.css
+          test -s dist/azurekiln-webui-icons.css
+          test -s dist/azurekiln-webui-icons.layered.css
+          test -s dist/azurekiln-webui-icons.svg

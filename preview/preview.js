@@ -13,6 +13,13 @@ const statusMeta = {
   stopped: { label: "已停用", cls: "is-danger" }
 };
 
+const toastIcons = {
+  info: "ak-ico-info",
+  success: "ak-ico-check-circle",
+  warning: "ak-ico-alert",
+  danger: "ak-ico-x-circle"
+};
+
 const brandPresets = {
   blue: null,
   teal: {
@@ -66,11 +73,18 @@ const state = {
   sortBy: "",
   sortDir: "none",
   theme: "system",
-  brand: "blue"
+  brand: "blue",
+  iconCat: "all",
+  iconQuery: "",
+  iconSize: "is-lg",
+  iconCopy: "css"
 };
+
+let iconCatalog = [];
 
 const appEl = document.getElementById("app");
 const sidebarEl = document.getElementById("sidebar");
+const sidebarToggleIconEl = document.getElementById("sidebarToggleIcon");
 const navOverlayEl = document.getElementById("navOverlay");
 const tableViewEl = document.getElementById("tableView");
 const tableBodyEl = document.getElementById("tableBody");
@@ -84,8 +98,9 @@ const clearFiltersEl = document.getElementById("clearFilters");
 const modalBackdropEl = document.getElementById("modalBackdrop");
 const modalDialogEl = document.getElementById("modalDialog");
 const toastStackEl = document.getElementById("toastStack");
+const iconGridEl = document.getElementById("iconGrid");
+const iconSearchInputEl = document.getElementById("iconSearchInput");
 
-// Release initial first-paint animation lock after two frames.
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {
     document.body.classList.remove("ak-no-anim");
@@ -101,6 +116,17 @@ function isEffectiveDark() {
   if (state.theme === "light") return false;
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
+
+function syncSidebarToggleIcon() {
+  if (isMobileViewport()) {
+    sidebarToggleIconEl.className = "ak-ico ak-ico-menu";
+  } else {
+    const collapsed = appEl.classList.contains("is-collapsed");
+    sidebarToggleIconEl.className = collapsed ? "ak-ico ak-ico-sidebar-expand" : "ak-ico ak-ico-sidebar-collapse";
+  }
+}
+
+window.addEventListener("resize", syncSidebarToggleIcon);
 
 function applyBrandVars() {
   const root = document.documentElement;
@@ -158,7 +184,6 @@ document.querySelectorAll("[data-brand]").forEach((btn) => {
   });
 });
 
-// Sidebar collapse / mobile drawer
 function closeMobileDrawer() {
   sidebarEl.classList.remove("is-open");
   navOverlayEl.classList.remove("is-visible");
@@ -171,13 +196,13 @@ document.getElementById("sidebarToggle").addEventListener("click", () => {
     navOverlayEl.classList.toggle("is-visible", open);
   } else {
     appEl.classList.toggle("is-collapsed");
+    syncSidebarToggleIcon();
   }
 });
 
 document.getElementById("drawerClose").addEventListener("click", closeMobileDrawer);
 navOverlayEl.addEventListener("click", closeMobileDrawer);
 
-// Section navigation
 document.querySelectorAll("[data-section]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.section = btn.dataset.section;
@@ -194,27 +219,26 @@ document.querySelectorAll("[data-section]").forEach((btn) => {
   });
 });
 
-// Toast helper
 function showToast(message, tone = "info") {
   const toast = document.createElement("div");
   toast.className = `ak-toast is-${tone}`;
-  toast.innerHTML = `<span class="ak-toast-icon" aria-hidden="true">●</span><span class="ak-grow">${message}</span>`;
+  const icoClass = toastIcons[tone] || toastIcons.info;
+  toast.innerHTML = `<i class="ak-ico ${icoClass} ak-toast-icon" aria-hidden="true"></i><span class="ak-grow">${message}</span>`;
   toastStackEl.appendChild(toast);
   setTimeout(() => {
     toast.remove();
   }, 3200);
 }
 
-// Arming destructive buttons (first click arms, second click within 4.5s executes)
 function wireArmButton(btn, onConfirm) {
   let timer = null;
-  const originalLabel = btn.textContent;
+  const originalHtml = btn.innerHTML;
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (btn.classList.contains("is-armed")) {
       clearTimeout(timer);
       btn.classList.remove("is-armed");
-      btn.textContent = originalLabel;
+      btn.innerHTML = originalHtml;
       onConfirm();
       return;
     }
@@ -222,12 +246,11 @@ function wireArmButton(btn, onConfirm) {
     btn.textContent = "再次点击确认";
     timer = setTimeout(() => {
       btn.classList.remove("is-armed");
-      btn.textContent = originalLabel;
+      btn.innerHTML = originalHtml;
     }, 4500);
   });
 }
 
-// Filter, sort & render overview data
 function getFilteredNodes() {
   const q = state.query.trim().toLowerCase();
   const list = nodes.filter((n) => {
@@ -257,7 +280,6 @@ function renderNodes() {
   clearFiltersEl.hidden = !hasFilter;
   regionFilterWrapEl.classList.toggle("is-set", state.region !== "");
 
-  // Table body
   if (items.length === 0) {
     tableBodyEl.innerHTML = `<tr class="ak-empty-row"><td colspan="6"><div class="ak-empty"><div class="ak-empty-title">无匹配节点</div><p>尝试放宽搜索条件或清除筛选。</p></div></td></tr>`;
   } else {
@@ -294,7 +316,6 @@ function renderNodes() {
     });
   }
 
-  // Card / List view
   const isList = state.view === "list";
   entityViewEl.className = isList ? "ak-entity-list" : "ak-card-grid";
   if (items.length === 0) {
@@ -337,7 +358,6 @@ function renderNodes() {
   entityViewEl.hidden = state.view === "table";
 }
 
-// Stat chips click
 document.querySelectorAll("#statChips [data-chip]").forEach((chip) => {
   chip.addEventListener("click", () => {
     const val = chip.dataset.chip;
@@ -375,7 +395,6 @@ clearFiltersEl.addEventListener("click", () => {
   renderNodes();
 });
 
-// Table sort headers
 document.querySelectorAll("th[data-sort]").forEach((th) => {
   th.querySelector("button").addEventListener("click", () => {
     const col = th.dataset.sort;
@@ -389,7 +408,6 @@ document.querySelectorAll("th[data-sort]").forEach((th) => {
   });
 });
 
-// View toggle (table / cards / list)
 document.querySelectorAll("[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.view = btn.dataset.view;
@@ -402,12 +420,10 @@ document.querySelectorAll("[data-view]").forEach((btn) => {
   });
 });
 
-// Status bar close
 document.getElementById("closeStatusBar").addEventListener("click", () => {
   document.getElementById("statusBar").hidden = true;
 });
 
-// Controls section interactions
 document.querySelectorAll("[data-arm-btn]").forEach((btn) => {
   wireArmButton(btn, () => showToast("已执行二次确认危险操作", "danger"));
 });
@@ -426,10 +442,9 @@ document.querySelectorAll("[data-toast]").forEach((btn) => {
 });
 
 document.getElementById("triggerInfoToast").addEventListener("click", () => {
-  showToast("样式库已就绪，点击右上角可实时切换浅色/暗黑与品牌色", "success");
+  showToast("样式库与 60 个实心图标已就绪，点击右上角可实时切换主题和品牌色", "success");
 });
 
-// Dropdown menu
 const menuTrigger = document.getElementById("menuTrigger");
 const demoMenu = document.getElementById("demoMenu");
 menuTrigger.addEventListener("click", (e) => {
@@ -445,7 +460,6 @@ document.addEventListener("click", () => {
   }
 });
 
-// Settings tabs
 document.querySelectorAll("[data-tab]").forEach((tab) => {
   tab.addEventListener("click", () => {
     const target = tab.dataset.tab;
@@ -475,7 +489,6 @@ document.getElementById("copySnippet").addEventListener("click", () => {
   showToast("已复制 CSS 引入代码", "success");
 });
 
-// Modal open / close (no outside-click dismiss per design standard)
 function openModal(size = "md") {
   modalDialogEl.classList.remove("is-sm", "is-lg", "is-xl");
   if (size === "sm") modalDialogEl.classList.add("is-sm");
@@ -511,7 +524,106 @@ document.getElementById("modalConfirm").addEventListener("click", () => {
   showToast("已提交新节点配置", "success");
 });
 
-// Render live token swatches
+// ---------- Icon browser ----------
+function renderIcons() {
+  const q = state.iconQuery.trim().toLowerCase();
+  const filtered = iconCatalog.filter((ico) => {
+    if (state.iconCat !== "all" && ico.category !== state.iconCat) return false;
+    if (q) {
+      const hay = `${ico.name} ${ico.category} ${(ico.keywords || []).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    iconGridEl.innerHTML = `<div class="ak-empty" style="grid-column:1/-1"><div class="ak-empty-title">无匹配图标</div><p>尝试输入英文名或中文关键词。</p></div>`;
+    return;
+  }
+
+  iconGridEl.innerHTML = filtered
+    .map((ico) => {
+      const spinCls = ico.name === "loader" ? " ak-spin" : "";
+      return `
+        <button type="button" class="pv-icon-tile" data-copy-icon="${ico.name}" title="点击复制 ${ico.name}">
+          <i class="ak-ico ak-ico-${ico.name} ${state.iconSize}${spinCls}" aria-hidden="true"></i>
+          <span class="pv-icon-name">${ico.name}</span>
+        </button>`;
+    })
+    .join("");
+
+  iconGridEl.querySelectorAll("[data-copy-icon]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const name = btn.dataset.copyIcon;
+      const snippet =
+        state.iconCopy === "svg"
+          ? `<svg class="ak-icon" aria-hidden="true"><use href="icons.svg#ak-${name}" /></svg>`
+          : `<i class="ak-ico ak-ico-${name}" aria-hidden="true"></i>`;
+      navigator.clipboard?.writeText(snippet);
+      showToast(`已复制 <code>${name}</code> (${state.iconCopy === "svg" ? "SVG Sprite" : "CSS"})`, "success");
+    });
+  });
+}
+
+async function initIcons() {
+  try {
+    const res = await fetch("./icons-catalog.json");
+    iconCatalog = await res.json();
+  } catch {
+    iconCatalog = [];
+  }
+  const counts = { action: 0, navigation: 0, status: 0, security: 0, system: 0, theme: 0 };
+  for (const ico of iconCatalog) {
+    if (counts[ico.category] !== undefined) counts[ico.category] += 1;
+  }
+  document.getElementById("navIconCount").textContent = String(iconCatalog.length);
+  document.getElementById("icoCountAll").textContent = String(iconCatalog.length);
+  document.getElementById("icoCountAction").textContent = String(counts.action);
+  document.getElementById("icoCountNav").textContent = String(counts.navigation);
+  document.getElementById("icoCountStatus").textContent = String(counts.status);
+  document.getElementById("icoCountSec").textContent = String(counts.security);
+  document.getElementById("icoCountSys").textContent = String(counts.system);
+  document.getElementById("icoCountTheme").textContent = String(counts.theme);
+  renderIcons();
+}
+
+document.querySelectorAll("#iconCatChips [data-ico-cat]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const cat = chip.dataset.icoCat;
+    state.iconCat = cat === "all" ? "all" : state.iconCat === cat ? "all" : cat;
+    document.querySelectorAll("#iconCatChips [data-ico-cat]").forEach((c) => {
+      const active = c.dataset.icoCat === state.iconCat;
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", String(active));
+    });
+    renderIcons();
+  });
+});
+
+iconSearchInputEl.addEventListener("input", () => {
+  state.iconQuery = iconSearchInputEl.value;
+  renderIcons();
+});
+
+document.querySelectorAll("[data-ico-size]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.iconSize = btn.dataset.icoSize;
+    document.querySelectorAll("[data-ico-size]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.icoSize === state.iconSize);
+    });
+    renderIcons();
+  });
+});
+
+document.querySelectorAll("[data-ico-copy]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.iconCopy = btn.dataset.icoCopy;
+    document.querySelectorAll("[data-ico-copy]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.icoCopy === state.iconCopy);
+    });
+  });
+});
+
 function renderSwatches() {
   const swatchTokens = [
     ["--ak-bg", "壳底色"],
@@ -547,4 +659,6 @@ function renderSwatches() {
 }
 
 renderNodes();
+syncSidebarToggleIcon();
 applyTheme("system");
+initIcons();

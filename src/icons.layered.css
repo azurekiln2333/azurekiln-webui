@@ -1,0 +1,7 @@
+/*
+ * @azurekiln/webui — Layered Solid Icon Pack (@layer azurekiln.icons)
+ */
+
+@layer azurekiln.icons;
+
+@import "./icons.css" layer(azurekiln.icons);

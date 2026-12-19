@@ -2,18 +2,29 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateBundles } from "./build.mjs";
+import { ICONS } from "./icons-data.mjs";
+import {
+  renderIconsCatalogJson,
+  renderIconsCss,
+  renderIconsLayeredCss,
+  renderIconsSpriteSvg
+} from "./gen-icons.mjs";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = join(rootDir, "src");
 const pkg = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
 
 const expectedLayers = ["tokens.css", "base.css", "layout.css", "components.css", "transitions.css"];
-const allSrcFiles = [...expectedLayers, "index.css", "layered.css"];
+const allSrcFiles = [...expectedLayers, "index.css", "layered.css", "icons.css", "icons.layered.css"];
 
 const errors = [];
 
 function fail(message) {
   errors.push(message);
+}
+
+function normalizeEol(text) {
+  return text.replace(/\r\n/g, "\n");
 }
 
 function stripCssCommentsAndStrings(css) {
@@ -126,12 +137,16 @@ if (osDarkBlock && attrDarkBlock) {
   }
 }
 
-// 4. Verify every var(--ak-*) reference exists in tokens.css
+// 4. Verify every var(--ak-*) reference exists in tokens.css (or locally declared in that file)
 for (const [file, content] of cssByFile.entries()) {
   const cleaned = stripCssCommentsAndStrings(content);
+  const localTokens = new Set();
+  for (const m of cleaned.matchAll(/(--ak-[a-z0-9-]+)\s*:/g)) {
+    localTokens.add(m[1]);
+  }
   for (const match of cleaned.matchAll(/var\(\s*(--ak-[a-z0-9-]+)/g)) {
     const token = match[1];
-    if (!definedTokens.has(token)) {
+    if (!definedTokens.has(token) && !localTokens.has(token)) {
       fail(`src/${file}: undefined token reference ${token}`);
     }
   }
@@ -171,13 +186,49 @@ if (JSON.stringify(layeredImports) !== JSON.stringify(expectedLayers)) {
   fail(`src/layered.css imports mismatch: got [${layeredImports.join(", ")}]`);
 }
 
-// 7. Verify in-memory bundle generation succeeds and stays well-formed
+// 7. Verify icon data integrity and generated artifact sync
+const seenIcons = new Set();
+for (const icon of ICONS) {
+  if (!/^[a-z0-9-]+$/.test(icon.name)) {
+    fail(`scripts/icons-data.mjs: invalid icon name "${icon.name}"`);
+  }
+  if (seenIcons.has(icon.name)) {
+    fail(`scripts/icons-data.mjs: duplicate icon name "${icon.name}"`);
+  }
+  seenIcons.add(icon.name);
+  if (!Array.isArray(icon.paths) || icon.paths.length === 0) {
+    fail(`scripts/icons-data.mjs: icon "${icon.name}" has no SVG paths`);
+  }
+}
+
+const generatedSyncPairs = [
+  ["src/icons.css", renderIconsCss()],
+  ["src/icons.layered.css", renderIconsLayeredCss()],
+  ["src/icons.svg", renderIconsSpriteSvg()],
+  ["preview/icons-catalog.json", renderIconsCatalogJson()]
+];
+
+for (const [relPath, expected] of generatedSyncPairs) {
+  const fullPath = join(rootDir, relPath);
+  if (!existsSync(fullPath)) {
+    fail(`missing generated icon file: ${relPath} (run npm run gen:icons)`);
+  } else if (normalizeEol(readFileSync(fullPath, "utf8")) !== normalizeEol(expected)) {
+    fail(`${relPath} is out of sync with scripts/icons-data.mjs (run npm run gen:icons)`);
+  }
+}
+
+// 8. Verify in-memory bundle generation succeeds and stays well-formed
 try {
-  const { flatBundle, layeredBundle } = generateBundles();
+  const { flatBundle, layeredBundle, iconsBundle, iconsLayeredBundle, iconsSprite } = generateBundles();
   if (flatBundle.length < 1000) fail("generated flat bundle unexpectedly small");
   if (layeredBundle.length < 1000) fail("generated layered bundle unexpectedly small");
+  if (iconsBundle.length < 1000) fail("generated icons bundle unexpectedly small");
+  if (iconsLayeredBundle.length < 1000) fail("generated layered icons bundle unexpectedly small");
+  if (!iconsSprite.includes("<symbol id=\"ak-search\"")) fail("generated icons SVG sprite missing symbols");
   checkBalancedDelimiters("bundle:azurekiln-webui.css", flatBundle);
   checkBalancedDelimiters("bundle:azurekiln-webui.layered.css", layeredBundle);
+  checkBalancedDelimiters("bundle:azurekiln-webui-icons.css", iconsBundle);
+  checkBalancedDelimiters("bundle:azurekiln-webui-icons.layered.css", iconsLayeredBundle);
   if (!layeredBundle.includes("@layer azurekiln.tokens")) {
     fail("generated layered bundle missing @layer azurekiln.tokens declaration");
   }
@@ -185,9 +236,9 @@ try {
   fail(`bundle generation failed: ${err instanceof Error ? err.message : String(err)}`);
 }
 
-// 8. Verify preview files exist (if preview directory exists)
+// 9. Verify preview files exist
 if (existsSync(join(rootDir, "preview"))) {
-  for (const rel of ["preview/index.html", "preview/preview.js"]) {
+  for (const rel of ["preview/index.html", "preview/preview.js", "preview/icons-catalog.json"]) {
     if (!existsSync(join(rootDir, rel))) {
       fail(`missing preview asset: ${rel}`);
     }
@@ -203,5 +254,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `azurekiln-webui checks PASSED (${allSrcFiles.length} CSS files, ${definedTokens.size} tokens, light/dark parity OK, MD3 & no-AI-look rules OK)`
+  `azurekiln-webui checks PASSED (${allSrcFiles.length} CSS files, ${definedTokens.size} tokens, ${ICONS.length} solid icons, light/dark parity OK, MD3 & no-AI-look rules OK)`
 );
