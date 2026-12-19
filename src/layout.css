@@ -1,0 +1,825 @@
+/*
+ * @azurekiln/webui — Layout Layer (Layer 3)
+ *
+ * new-api style inset sidebar shell:
+ *   - 56px topbar + 236px sidebar sit directly on the tinted shell (--ak-bg), borderless
+ *   - Smooth desktop collapse to a 68px icon rail via CSS Grid + opacity/width (never display:none)
+ *   - Slide-over drawer + scrim below 1024px
+ *   - Single 16px-rounded white content inset card (.ak-inset) that scrolls independently
+ *   - Page frame, detail/split grids, boot screen, and login surfaces
+ */
+
+/* ---------- App frame ---------- */
+
+.ak-app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ak-bg);
+}
+
+/* First-paint guard: suppress shell transitions during initial hydration. */
+.ak-no-anim .ak-layout,
+.ak-no-anim .ak-sidebar,
+.ak-no-anim .ak-nav-item,
+.ak-no-anim .ak-nav-label,
+.ak-no-anim .ak-nav-count,
+.ak-no-anim .ak-nav-caption,
+.ak-no-anim .ak-nav-overlay,
+.ak-app.is-no-anim .ak-layout,
+.ak-app.is-no-anim .ak-sidebar,
+.ak-app.is-no-anim .ak-nav-item,
+.ak-app.is-no-anim .ak-nav-label,
+.ak-app.is-no-anim .ak-nav-count,
+.ak-app.is-no-anim .ak-nav-caption,
+.ak-app.is-no-anim .ak-nav-overlay {
+  transition: none !important;
+}
+
+/* ---------- Topbar ---------- */
+
+.ak-topbar {
+  display: flex;
+  flex: 0 0 var(--ak-topbar-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--ak-topbar-h);
+  padding: 8px 16px 8px 12px;
+  background: var(--ak-bg);
+  border: 0;
+}
+
+.ak-topbar-start,
+.ak-topbar-center,
+.ak-topbar-end {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ak-topbar-start {
+  flex: 0 1 auto;
+  gap: 10px;
+}
+
+.ak-topbar-center {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.ak-topbar-end {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ak-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ak-brand:hover {
+  text-decoration: none;
+}
+
+.ak-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-primary-strong);
+  color: var(--ak-on-primary);
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.ak-brand-mark img,
+.ak-brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ak-brand-name {
+  color: var(--ak-ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ak-brand-sub {
+  padding-left: 9px;
+  border-left: 1px solid var(--ak-border-strong);
+  color: var(--ak-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ---------- Shell grid & sidebar ---------- */
+
+.ak-layout {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: var(--ak-sidebar-w) minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  transition: grid-template-columns var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-app.is-collapsed .ak-layout {
+  grid-template-columns: var(--ak-sidebar-collapsed-w) minmax(0, 1fr);
+}
+
+.ak-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 10px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ak-scrollbar) transparent;
+  transition: padding var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-app.is-collapsed .ak-sidebar {
+  padding: 4px 6px 12px;
+}
+
+.ak-sidebar-head,
+.ak-nav-overlay {
+  display: none;
+}
+
+.ak-sidebar-foot {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* ---------- Navigation ---------- */
+
+.ak-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ak-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ak-nav-group + .ak-nav-group {
+  margin-top: 14px;
+}
+
+.ak-nav-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  padding: 0 10px 2px;
+}
+
+.ak-nav-caption {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ak-faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 1;
+  transition:
+    opacity var(--ak-motion-label) ease,
+    width var(--ak-motion-shell) var(--ak-ease-out),
+    max-height var(--ak-motion-shell) var(--ak-ease-out),
+    margin var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ak-radius-sm);
+  background: transparent;
+  color: var(--ak-ink-2);
+  font-size: var(--ak-fs-base);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ak-motion-base) var(--ak-ease),
+    color var(--ak-motion-base) var(--ak-ease),
+    gap var(--ak-motion-shell) var(--ak-ease-out),
+    padding var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-nav-item:hover {
+  background: var(--ak-hover-shell);
+  color: var(--ak-ink);
+  text-decoration: none;
+}
+
+.ak-nav-item.is-active,
+.ak-nav-item[aria-current="page"] {
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
+  font-weight: 600;
+}
+
+.ak-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--ak-muted);
+  font-size: 20px;
+}
+
+.ak-nav-item.is-active .ak-nav-icon,
+.ak-nav-item[aria-current="page"] .ak-nav-icon {
+  color: var(--ak-primary-text);
+}
+
+.ak-nav-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 1;
+  transition:
+    opacity var(--ak-motion-label) ease,
+    width var(--ak-motion-shell) var(--ak-ease-out),
+    flex-basis var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-nav-count {
+  flex: 0 0 auto;
+  min-width: 14px;
+  overflow: hidden;
+  color: var(--ak-muted);
+  font-family: var(--ak-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 1;
+  transition:
+    opacity var(--ak-motion-label) ease,
+    width var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-nav-item.is-active .ak-nav-count,
+.ak-nav-item[aria-current="page"] .ak-nav-count {
+  color: inherit;
+}
+
+.ak-nav-trail {
+  flex: 0 0 auto;
+  overflow: hidden;
+  color: var(--ak-faint);
+  font-size: 15px;
+  opacity: 1;
+  transition:
+    opacity var(--ak-motion-label) ease,
+    width var(--ak-motion-shell) var(--ak-ease-out);
+}
+
+.ak-nav-dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ak-radius-xs);
+  background: var(--ak-faint);
+}
+
+.ak-nav-dot.is-success { background: var(--ak-success); }
+.ak-nav-dot.is-warning { background: var(--ak-warning); }
+.ak-nav-dot.is-danger  { background: var(--ak-danger); }
+.ak-nav-dot.is-primary { background: var(--ak-primary); }
+
+/* Collapsed icon rail (desktop): fade + width-collapse, never display:none. */
+.ak-app.is-collapsed .ak-nav-label,
+.ak-app.is-collapsed .ak-nav-count,
+.ak-app.is-collapsed .ak-nav-trail,
+.ak-app.is-collapsed .ak-nav-caption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ak-app.is-collapsed .ak-nav-label {
+  flex: 0 0 0;
+  width: 0;
+}
+
+.ak-app.is-collapsed .ak-nav-count,
+.ak-app.is-collapsed .ak-nav-trail,
+.ak-app.is-collapsed .ak-nav-caption {
+  width: 0;
+  min-width: 0;
+}
+
+.ak-app.is-collapsed .ak-nav-group-head {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ak-app.is-collapsed .ak-nav-group + .ak-nav-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ak-border-strong);
+}
+
+.ak-app.is-collapsed .ak-nav-item {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.ak-app.is-collapsed .ak-nav-dot {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+}
+
+/* Collapsed rail hover/focus tooltip */
+.ak-nav-tip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  z-index: var(--ak-z-tooltip);
+  padding: 4px 8px;
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-ink);
+  color: var(--ak-surface);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(-4px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+
+.ak-app.is-collapsed .ak-sidebar {
+  overflow: visible;
+}
+
+.ak-app.is-collapsed .ak-nav-item:hover .ak-nav-tip,
+.ak-app.is-collapsed .ak-nav-item:focus-visible .ak-nav-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ---------- Main content inset ---------- */
+
+.ak-inset {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 10px 10px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--ak-radius-lg);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow-inset);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ak-scrollbar) transparent;
+  container-type: inline-size;
+}
+
+html.ak-modal-open .ak-inset {
+  overflow: hidden;
+}
+
+/* ---------- Page frame inside the inset ---------- */
+
+.ak-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 100%;
+  padding: 18px 22px 28px;
+}
+
+.ak-page > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.ak-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  min-height: 36px;
+}
+
+.ak-page-head-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ak-page-title {
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-page-title);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.ak-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: var(--ak-radius-sm);
+  color: var(--ak-muted);
+  text-decoration: none;
+  transition: background-color var(--ak-motion-base) var(--ak-ease), color var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-back:hover {
+  background: var(--ak-hover);
+  color: var(--ak-primary-text);
+  text-decoration: none;
+}
+
+.ak-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+}
+
+.ak-breadcrumbs a {
+  color: var(--ak-muted);
+}
+
+.ak-breadcrumbs a:hover {
+  color: var(--ak-primary-text);
+}
+
+.ak-breadcrumbs-sep {
+  color: var(--ak-faint);
+}
+
+.ak-breadcrumbs-current {
+  color: var(--ak-ink-2);
+  font-weight: 600;
+}
+
+.ak-page-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--ak-muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+/* ---------- Page sub-layouts ---------- */
+
+.ak-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.ak-detail {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.ak-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.ak-workspace-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+@container (min-width: 1100px) {
+  .ak-workspace {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .ak-workspace-aside {
+    position: sticky;
+    top: 0;
+    max-height: min(720px, calc(100dvh - 180px));
+  }
+}
+
+/* ---------- Boot placeholder & Login shells ---------- */
+
+.ak-boot-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: var(--ak-bg);
+  color: var(--ak-muted);
+  text-align: center;
+}
+
+.ak-gate {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  background: var(--ak-bg);
+}
+
+.ak-gate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(400px, 100%);
+  padding: 24px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-lg);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow-inset);
+}
+
+.ak-login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 0;
+  background: var(--ak-surface);
+  color: var(--ak-ink);
+}
+
+.ak-login-story {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 40px 48px 28px;
+  border-right: 1px solid var(--ak-border);
+  background: var(--ak-surface-2);
+}
+
+.ak-login-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 48px 32px;
+}
+
+.ak-login-form {
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
+}
+
+/* ---------- Responsive shell ---------- */
+
+@media (max-width: 1279.98px) {
+  .ak-cols,
+  .ak-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .ak-layout,
+  .ak-app.is-collapsed .ak-layout {
+    grid-template-columns: minmax(0, 1fr);
+    transition: none;
+  }
+
+  .ak-sidebar,
+  .ak-app.is-collapsed .ak-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--ak-z-drawer);
+    display: flex;
+    flex-direction: column;
+    width: var(--ak-sidebar-drawer-w);
+    max-width: var(--ak-drawer-max-w);
+    padding: 12px 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    visibility: hidden;
+    border-right: 1px solid var(--ak-border);
+    background: var(--ak-bg);
+    box-shadow: var(--ak-shadow-pop);
+    transform: translateX(-100%);
+    transition:
+      transform var(--ak-motion-drawer) var(--ak-ease-out),
+      visibility 0s linear var(--ak-motion-drawer);
+  }
+
+  .ak-sidebar.is-open,
+  .ak-app.is-collapsed .ak-sidebar.is-open {
+    visibility: visible;
+    transform: translateX(0);
+    transition:
+      transform var(--ak-motion-drawer) var(--ak-ease-out),
+      visibility 0s linear 0s;
+  }
+
+  /* Restore expanded labels inside the mobile drawer even if desktop was collapsed. */
+  .ak-app.is-collapsed .ak-nav-label,
+  .ak-app.is-collapsed .ak-nav-count,
+  .ak-app.is-collapsed .ak-nav-trail,
+  .ak-app.is-collapsed .ak-nav-caption {
+    opacity: 1;
+    width: auto;
+    pointer-events: auto;
+  }
+
+  .ak-app.is-collapsed .ak-nav-label {
+    flex: 1 1 auto;
+  }
+
+  .ak-app.is-collapsed .ak-nav-group-head {
+    min-height: 26px;
+    padding: 0 10px 2px;
+  }
+
+  .ak-app.is-collapsed .ak-nav-group + .ak-nav-group {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ak-app.is-collapsed .ak-nav-item {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .ak-app.is-collapsed .ak-nav-dot {
+    position: static;
+  }
+
+  .ak-app.is-collapsed .ak-nav-tip {
+    display: none;
+  }
+
+  .ak-sidebar-head {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    margin-bottom: 10px;
+    padding: 0 4px 0 8px;
+    color: var(--ak-ink);
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .ak-sidebar .ak-nav-item {
+    min-height: 42px;
+  }
+
+  .ak-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ak-z-overlay);
+    display: block;
+    background: var(--ak-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ak-motion-drawer) ease;
+  }
+
+  .ak-nav-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ak-inset {
+    margin: 0;
+    border-radius: var(--ak-radius-lg) var(--ak-radius-lg) 0 0;
+  }
+
+  .ak-brand-sub,
+  .ak-topbar-center {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ak-topbar {
+    padding: 6px 12px 6px 8px;
+  }
+
+  .ak-page {
+    padding: 14px 12px 24px;
+  }
+
+  .ak-login-shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ak-login-story {
+    flex: none;
+    padding: 20px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ak-border);
+  }
+
+  .ak-login-main {
+    flex: 1;
+    padding: 28px 20px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-layout,
+  .ak-sidebar,
+  .ak-nav-item,
+  .ak-nav-label,
+  .ak-nav-count,
+  .ak-nav-trail,
+  .ak-nav-caption,
+  .ak-nav-overlay,
+  .ak-nav-tip,
+  .ak-back {
+    transition: none;
+  }
+}

@@ -1,0 +1,222 @@
+/*
+ * @azurekiln/webui — Transitions Layer (Layer 5)
+ *
+ * Framework-agnostic transition classes that work with both Vue <Transition name="ak-*">
+ * and vanilla class toggling. All motion respects `prefers-reduced-motion: reduce`.
+ */
+
+/* ---------- fade ---------- */
+
+.ak-fade-enter-active,
+.ak-fade-leave-active {
+  transition: opacity var(--ak-motion-fade) ease;
+}
+
+.ak-fade-enter-from,
+.ak-fade-leave-to {
+  opacity: 0;
+}
+
+.ak-fade-move {
+  transition: transform var(--ak-motion-fade) var(--ak-ease-out);
+}
+
+/* ---------- modal-pop (backdrop fade + inner modal rise/scale) ---------- */
+
+.ak-modal-pop-enter-active,
+.ak-modal-pop-leave-active {
+  transition: opacity 180ms ease;
+}
+
+.ak-modal-pop-enter-active .ak-modal,
+.ak-modal-pop-leave-active .ak-modal {
+  transition:
+    opacity var(--ak-motion-pop) var(--ak-ease-out),
+    transform var(--ak-motion-pop) var(--ak-ease-out);
+}
+
+.ak-modal-pop-enter-from,
+.ak-modal-pop-leave-to {
+  opacity: 0;
+}
+
+.ak-modal-pop-enter-from .ak-modal,
+.ak-modal-pop-leave-to .ak-modal {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.ak-modal-pop-enter-to .ak-modal,
+.ak-modal-pop-leave-from .ak-modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ---------- route-fade ---------- */
+
+.ak-route-fade-enter-active,
+.ak-route-fade-leave-active {
+  transition:
+    opacity var(--ak-motion-page) ease,
+    transform var(--ak-motion-page) ease;
+}
+
+.ak-route-fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.ak-route-fade-leave-to {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* ---------- tab-fade ---------- */
+
+.ak-tab-fade-enter-active,
+.ak-tab-fade-leave-active {
+  transition:
+    opacity var(--ak-motion-tab) ease,
+    transform var(--ak-motion-tab) ease;
+}
+
+.ak-tab-fade-enter-from {
+  opacity: 0;
+  transform: translateY(2px);
+}
+
+.ak-tab-fade-leave-to {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* ---------- dropdown-pop ---------- */
+
+.ak-dropdown-pop-enter-active,
+.ak-dropdown-pop-leave-active {
+  transition:
+    opacity var(--ak-motion-dropdown) var(--ak-ease-out),
+    transform var(--ak-motion-dropdown) var(--ak-ease-out);
+  transform-origin: top right;
+}
+
+.ak-dropdown-pop-enter-from,
+.ak-dropdown-pop-leave-to {
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+}
+
+.ak-dropdown-pop-enter-to,
+.ak-dropdown-pop-leave-from {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.ak-dropdown-pop.is-left-enter-active,
+.ak-dropdown-pop.is-left-leave-active {
+  transform-origin: top left;
+}
+
+/* ---------- toast-slide ---------- */
+
+.ak-toast-slide-enter-active,
+.ak-toast-slide-leave-active {
+  transition:
+    opacity var(--ak-motion-toast) var(--ak-ease-out),
+    transform var(--ak-motion-toast) var(--ak-ease-out);
+}
+
+.ak-toast-slide-enter-from,
+.ak-toast-slide-leave-to {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.ak-toast-slide-leave-active {
+  position: absolute;
+  width: 100%;
+}
+
+.ak-toast-slide-move {
+  transition: transform var(--ak-motion-toast) var(--ak-ease-out);
+}
+
+/* ---------- drawer-slide ---------- */
+
+.ak-drawer-slide-enter-active,
+.ak-drawer-slide-leave-active {
+  transition: transform var(--ak-motion-drawer) var(--ak-ease-out);
+}
+
+.ak-drawer-slide-enter-from,
+.ak-drawer-slide-leave-to {
+  transform: translateX(-100%);
+}
+
+.ak-drawer-slide-right-enter-active,
+.ak-drawer-slide-right-leave-active {
+  transition: transform var(--ak-motion-drawer) var(--ak-ease-out);
+}
+
+.ak-drawer-slide-right-enter-from,
+.ak-drawer-slide-right-leave-to {
+  transform: translateX(100%);
+}
+
+/* ---------- collapse ---------- */
+
+.ak-collapse-enter-active,
+.ak-collapse-leave-active {
+  overflow: hidden;
+  max-height: 2000px;
+  transition:
+    opacity 180ms ease,
+    max-height 220ms var(--ak-ease-out);
+}
+
+.ak-collapse-enter-from,
+.ak-collapse-leave-to {
+  opacity: 0;
+  max-height: 0;
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-fade-enter-active,
+  .ak-fade-leave-active,
+  .ak-fade-move,
+  .ak-modal-pop-enter-active,
+  .ak-modal-pop-leave-active,
+  .ak-modal-pop-enter-active .ak-modal,
+  .ak-modal-pop-leave-active .ak-modal,
+  .ak-route-fade-enter-active,
+  .ak-route-fade-leave-active,
+  .ak-tab-fade-enter-active,
+  .ak-tab-fade-leave-active,
+  .ak-dropdown-pop-enter-active,
+  .ak-dropdown-pop-leave-active,
+  .ak-toast-slide-enter-active,
+  .ak-toast-slide-leave-active,
+  .ak-toast-slide-move,
+  .ak-drawer-slide-enter-active,
+  .ak-drawer-slide-leave-active,
+  .ak-drawer-slide-right-enter-active,
+  .ak-drawer-slide-right-leave-active,
+  .ak-collapse-enter-active,
+  .ak-collapse-leave-active {
+    transition: none !important;
+  }
+
+  .ak-modal-pop-enter-from .ak-modal,
+  .ak-modal-pop-leave-to .ak-modal,
+  .ak-route-fade-enter-from,
+  .ak-tab-fade-enter-from,
+  .ak-dropdown-pop-enter-from,
+  .ak-dropdown-pop-leave-to,
+  .ak-toast-slide-enter-from,
+  .ak-toast-slide-leave-to {
+    opacity: 1;
+    transform: none;
+  }
+}

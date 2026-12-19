@@ -1,0 +1,15 @@
+/*
+ * @azurekiln/webui — Standard Entrypoint
+ *
+ * Layer order:
+ *   tokens -> base -> layout -> components -> transitions
+ *
+ * For CSS Cascade Layers isolation (so unlayered host overrides win cleanly),
+ * import "./layered.css" instead.
+ */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./transitions.css";

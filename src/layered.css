@@ -1,0 +1,19 @@
+/*
+ * @azurekiln/webui — Layered Entrypoint (@layer azurekiln)
+ *
+ * Places every module inside a dedicated cascade layer hierarchy so host-app
+ * unlayered rules (or higher-priority app layers) can override cleanly without
+ * specificity battles.
+ */
+
+@layer azurekiln.tokens,
+       azurekiln.base,
+       azurekiln.layout,
+       azurekiln.components,
+       azurekiln.transitions;
+
+@import "./tokens.css" layer(azurekiln.tokens);
+@import "./base.css" layer(azurekiln.base);
+@import "./layout.css" layer(azurekiln.layout);
+@import "./components.css" layer(azurekiln.components);
+@import "./transitions.css" layer(azurekiln.transitions);
