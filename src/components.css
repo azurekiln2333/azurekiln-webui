@@ -1,0 +1,2099 @@
+/*
+ * @azurekiln/webui — Components Layer (Layer 4)
+ *
+ * Framework-agnostic component primitives strictly following the AzureKiln MD3 standard:
+ *   - Flat surfaces, 1px borders, zero gradients/glow/hover-lift
+ *   - Corners strictly from 4 / 6 / 8 / 12 / 16px (9999px only on switches & circular avatars)
+ *   - Full light + dark support via semantic --ak-* tokens
+ *   - Accessible keyboard focus states on every interactive element
+ */
+
+/* ======================================================================
+ * 1. Buttons & Links
+ * ====================================================================== */
+
+.ak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--ak-control-h-btn);
+  padding: 0 14px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+  color: var(--ak-ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ak-motion-base) var(--ak-ease),
+    border-color var(--ak-motion-base) var(--ak-ease),
+    color var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-btn:hover:not(:disabled) {
+  border-color: var(--ak-border-hover);
+  background: var(--ak-surface-2);
+  text-decoration: none;
+}
+
+.ak-btn:focus-visible {
+  outline: 2px solid var(--ak-primary);
+  outline-offset: 1px;
+}
+
+.ak-btn:disabled,
+.ak-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ak-btn.is-primary {
+  border-color: var(--ak-primary);
+  background: var(--ak-primary);
+  color: var(--ak-on-primary);
+}
+
+.ak-btn.is-primary:hover:not(:disabled) {
+  border-color: var(--ak-primary-strong);
+  background: var(--ak-primary-strong);
+}
+
+.ak-btn.is-secondary {
+  border-color: var(--ak-border);
+  background: var(--ak-surface-2);
+  color: var(--ak-ink-2);
+}
+
+.ak-btn.is-secondary:hover:not(:disabled) {
+  border-color: var(--ak-border-strong);
+  background: var(--ak-surface-3);
+  color: var(--ak-ink);
+}
+
+.ak-btn.is-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ak-muted);
+}
+
+.ak-btn.is-ghost:hover:not(:disabled) {
+  background: var(--ak-hover);
+  color: var(--ak-primary-text);
+}
+
+.ak-btn.is-danger {
+  color: var(--ak-danger);
+}
+
+.ak-btn.is-danger:hover:not(:disabled) {
+  border-color: var(--ak-danger-line);
+  background: var(--ak-danger-soft);
+}
+
+/* Two-click destructive confirmation ("armed" state) & solid danger */
+.ak-btn.is-danger-solid,
+.ak-btn.is-armed,
+.ak-btn.is-armed:hover:not(:disabled) {
+  border-color: var(--ak-danger);
+  background: var(--ak-danger);
+  color: var(--ak-on-primary);
+}
+
+.ak-btn.is-sm {
+  height: var(--ak-control-h-sm);
+  padding: 0 10px;
+  font-size: var(--ak-fs-small);
+}
+
+.ak-btn.is-md {
+  height: var(--ak-control-h);
+}
+
+.ak-btn.is-lg {
+  height: var(--ak-control-h-lg);
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+
+.ak-btn.is-block {
+  width: 100%;
+}
+
+.ak-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ak-control-h-btn);
+  height: var(--ak-control-h-btn);
+  flex: 0 0 var(--ak-control-h-btn);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ak-radius-sm);
+  background: transparent;
+  color: var(--ak-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ak-motion-base) var(--ak-ease),
+    color var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-icon-btn:hover:not(:disabled) {
+  background: var(--ak-hover-shell);
+  color: var(--ak-ink);
+}
+
+.ak-icon-btn.is-active {
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
+}
+
+.ak-icon-btn.is-danger:hover:not(:disabled) {
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+}
+
+.ak-icon-btn.is-sm {
+  width: var(--ak-control-h-sm);
+  height: var(--ak-control-h-sm);
+  flex-basis: var(--ak-control-h-sm);
+}
+
+.ak-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ak-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ak-primary-text);
+  font-size: var(--ak-fs-small);
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ak-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ak-link.is-danger {
+  color: var(--ak-danger);
+}
+
+/* ======================================================================
+ * 2. Form Controls, Checkboxes & Switch Rows
+ * ====================================================================== */
+
+.ak-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ak-label {
+  color: var(--ak-ink-2);
+  font-size: var(--ak-fs-small);
+  font-weight: 600;
+}
+
+.ak-label-note {
+  color: var(--ak-faint);
+  font-weight: 400;
+}
+
+.ak-hint {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  line-height: 1.55;
+}
+
+.ak-hint:empty {
+  display: none;
+}
+
+.ak-field-error {
+  color: var(--ak-danger);
+  font-size: var(--ak-fs-xs);
+  line-height: 1.5;
+}
+
+.ak-input,
+.ak-select,
+.ak-textarea {
+  width: 100%;
+  min-height: var(--ak-control-h);
+  padding: 7px 11px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-sm);
+  background-color: var(--ak-surface);
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-base);
+  line-height: 1.4;
+  transition:
+    border-color var(--ak-motion-base) var(--ak-ease),
+    box-shadow var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-input::placeholder,
+.ak-textarea::placeholder {
+  color: var(--ak-faint);
+}
+
+.ak-input:hover:not(:disabled):not(:focus),
+.ak-select:hover:not(:disabled):not(:focus),
+.ak-textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--ak-border-hover);
+}
+
+.ak-input:focus,
+.ak-select:focus,
+.ak-textarea:focus {
+  border-color: var(--ak-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ak-focus-ring);
+}
+
+.ak-input:disabled,
+.ak-select:disabled,
+.ak-textarea:disabled {
+  background-color: var(--ak-surface-2);
+  color: var(--ak-muted);
+  cursor: not-allowed;
+}
+
+.ak-input.is-mono,
+.ak-textarea.is-mono {
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-small);
+}
+
+.ak-input.is-invalid,
+.ak-select.is-invalid,
+.ak-textarea.is-invalid {
+  border-color: var(--ak-danger);
+}
+
+.ak-input.is-sm,
+.ak-select.is-sm {
+  height: var(--ak-control-h-sm);
+  min-height: var(--ak-control-h-sm);
+  padding: 0 9px;
+  font-size: var(--ak-fs-small);
+}
+
+.ak-select,
+select.ak-input,
+.ak-filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--ak-select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+
+.ak-textarea {
+  min-height: 88px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.ak-input-group {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ak-input-group > .ak-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ak-input-group > .ak-btn {
+  flex: 0 0 auto;
+  height: var(--ak-control-h);
+}
+
+.ak-input-affix {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.ak-input-affix > .ak-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: var(--ak-radius-sm) 0 0 var(--ak-radius-sm);
+}
+
+.ak-input-affix > .ak-btn {
+  flex: 0 0 auto;
+  height: var(--ak-control-h);
+  border-left: 0;
+  border-radius: 0 var(--ak-radius-sm) var(--ak-radius-sm) 0;
+}
+
+.ak-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.ak-input-wrap.has-leading > .ak-input {
+  padding-left: 34px;
+}
+
+.ak-input-wrap.has-trailing > .ak-input {
+  padding-right: 38px;
+}
+
+.ak-input-leading {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: inline-flex;
+  color: var(--ak-faint);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ak-input-trailing {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+}
+
+.ak-code-input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+  color: var(--ak-ink);
+  font-family: var(--ak-font-mono);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.ak-code-input:focus {
+  border-color: var(--ak-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ak-focus-ring);
+}
+
+.ak-file {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px dashed var(--ak-border-strong);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+  color: var(--ak-ink-2);
+  font-size: var(--ak-fs-small);
+  cursor: pointer;
+}
+
+.ak-file:hover {
+  border-color: var(--ak-primary);
+}
+
+/* Custom checkbox (4px MD3 xs corner) */
+.ak-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  border: 1.5px solid var(--ak-checkbox-border);
+  border-radius: var(--ak-radius-xs);
+  background: var(--ak-surface);
+  cursor: pointer;
+  transition: background-color var(--ak-motion-fast) ease, border-color var(--ak-motion-fast) ease;
+}
+
+.ak-checkbox::after {
+  width: 10px;
+  height: 10px;
+  background: var(--ak-on-primary);
+  clip-path: polygon(14% 48%, 0 62%, 38% 100%, 100% 24%, 86% 10%, 38% 72%);
+  transform: scale(0);
+  transition: transform 110ms var(--ak-ease-out);
+  content: "";
+}
+
+.ak-checkbox:checked {
+  border-color: var(--ak-primary);
+  background: var(--ak-primary);
+}
+
+.ak-checkbox:checked::after {
+  transform: scale(1);
+}
+
+.ak-checkbox:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ak-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ak-ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Toggle switch (38x22, full radius permitted for switches) */
+.ak-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex: 0 0 38px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-switch-track);
+  cursor: pointer;
+  transition: background-color var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--ak-radius-full);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 36, 80, 0.25);
+  transition: transform var(--ak-motion-base) var(--ak-ease-out);
+  content: "";
+}
+
+.ak-switch:checked {
+  background: var(--ak-primary);
+}
+
+.ak-switch:checked::after {
+  transform: translateX(16px);
+}
+
+.ak-switch.is-danger:checked,
+.ak-switch-row.is-danger .ak-switch:checked {
+  background: var(--ak-danger);
+}
+
+.ak-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ak-switch-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ak-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ak-border);
+  cursor: pointer;
+}
+
+.ak-switch-list > .ak-switch-row:first-child {
+  padding-top: 2px;
+}
+
+.ak-switch-list > .ak-switch-row:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.ak-switch-row.is-boxed {
+  padding: 12px 14px;
+  border: 1px solid var(--ak-warning-line);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-warning-soft);
+}
+
+.ak-switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ak-switch-title {
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-base);
+  font-weight: 500;
+}
+
+.ak-switch-row.is-danger .ak-switch-title {
+  color: var(--ak-danger);
+}
+
+/* ======================================================================
+ * 3. Filter Card, Clickable Stat Chips & Segmented Controls
+ * ====================================================================== */
+
+.ak-filter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface-2);
+}
+
+.ak-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ak-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+  color: var(--ak-ink-2);
+  font-size: var(--ak-fs-small);
+  white-space: nowrap;
+  box-shadow: var(--ak-shadow-card);
+}
+
+button.ak-stat-chip,
+.ak-stat-chip.is-clickable {
+  cursor: pointer;
+  transition:
+    border-color var(--ak-motion-base) var(--ak-ease),
+    background-color var(--ak-motion-base) var(--ak-ease);
+}
+
+button.ak-stat-chip:hover,
+.ak-stat-chip.is-clickable:hover {
+  border-color: var(--ak-border-hover);
+}
+
+.ak-stat-chip.is-active,
+.ak-stat-chip[aria-pressed="true"] {
+  border-color: var(--ak-primary);
+  background: var(--ak-primary-soft);
+}
+
+.ak-stat-bar {
+  width: 3px;
+  height: 14px;
+  flex: 0 0 3px;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-bar-primary);
+}
+
+.ak-stat-bar.tone-success { background: var(--ak-bar-success); }
+.ak-stat-bar.tone-danger  { background: var(--ak-bar-danger); }
+.ak-stat-bar.tone-warning { background: var(--ak-bar-warning); }
+.ak-stat-bar.tone-neutral { background: var(--ak-bar-neutral); }
+.ak-stat-bar.tone-violet  { background: var(--ak-bar-violet); }
+.ak-stat-bar.tone-sky     { background: var(--ak-bar-sky); }
+
+.ak-stat-label {
+  color: var(--ak-muted);
+}
+
+.ak-stat-value {
+  color: var(--ak-ink);
+  font-family: var(--ak-font-mono);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ak-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-search {
+  position: relative;
+  display: block;
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 400px;
+}
+
+.ak-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: inline-flex;
+  color: var(--ak-faint);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ak-search > .ak-input {
+  height: var(--ak-control-h-btn);
+  min-height: var(--ak-control-h-btn);
+  padding-left: 34px;
+}
+
+/* Filter select: dashed when empty, solid primary + soft fill when active */
+.ak-filter-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--ak-control-h-btn);
+  border: 1px dashed var(--ak-border-strong);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+  transition:
+    border-color var(--ak-motion-base) var(--ak-ease),
+    background-color var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-filter-select-wrap.is-set {
+  border-style: solid;
+  border-color: var(--ak-primary);
+  background: var(--ak-primary-soft);
+}
+
+.ak-filter-select-wrap:focus-within {
+  box-shadow: 0 0 0 3px var(--ak-focus-ring);
+}
+
+.ak-filter-label {
+  padding: 0 0 0 10px;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+  white-space: nowrap;
+}
+
+.ak-filter-select {
+  height: 32px;
+  padding: 0 28px 0 8px;
+  border: 0;
+  background-color: transparent;
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-small);
+  font-weight: 500;
+}
+
+.ak-filter-select:focus {
+  outline: none;
+}
+
+/* Segmented control (view toggle, language switch, filter groups) */
+.ak-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-3);
+}
+
+.ak-segmented button,
+.ak-segmented a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ak-radius-badge);
+  background: transparent;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+  font-weight: 550;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ak-motion-fast) ease,
+    color var(--ak-motion-fast) ease;
+}
+
+.ak-segmented button:hover:not(:disabled):not(.is-active),
+.ak-segmented a:hover:not(.is-active) {
+  color: var(--ak-ink);
+}
+
+.ak-segmented button.is-active,
+.ak-segmented button[aria-pressed="true"],
+.ak-segmented a.is-active {
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
+  font-weight: 600;
+}
+
+.ak-segmented button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ak-segmented.is-surface {
+  background: var(--ak-surface);
+}
+
+.ak-segmented.is-full {
+  display: flex;
+  width: 100%;
+}
+
+.ak-segmented.is-full button,
+.ak-segmented.is-full a {
+  flex: 1 1 0;
+}
+
+.ak-segmented.is-sm {
+  padding: 2px;
+}
+
+.ak-segmented.is-sm button,
+.ak-segmented.is-sm a {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--ak-fs-xs);
+}
+
+/* ======================================================================
+ * 4. Badges, Status Dots, Avatars & Kbd
+ * ====================================================================== */
+
+/* Badges: 22px height, 6px radius (not pills) */
+.ak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-badge);
+  background: var(--ak-surface-2);
+  color: var(--ak-ink-2);
+  font-size: var(--ak-fs-xs);
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  flex: none;
+}
+
+.ak-badge.is-primary {
+  border-color: var(--ak-primary-line);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
+}
+
+.ak-badge.is-success {
+  border-color: var(--ak-success-line);
+  background: var(--ak-success-soft);
+  color: var(--ak-success);
+}
+
+.ak-badge.is-warning {
+  border-color: var(--ak-warning-line);
+  background: var(--ak-warning-soft);
+  color: var(--ak-warning);
+}
+
+.ak-badge.is-danger {
+  border-color: var(--ak-danger-line);
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+}
+
+.ak-badge.is-violet {
+  border-color: var(--ak-violet-line);
+  background: var(--ak-violet-soft);
+  color: var(--ak-violet);
+}
+
+.ak-badge.is-sky {
+  border-color: var(--ak-sky-line);
+  background: var(--ak-sky-soft);
+  color: var(--ak-sky);
+}
+
+.ak-badge-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: var(--ak-radius-full);
+  background: currentColor;
+}
+
+.ak-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ak-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  overflow: hidden;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ak-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ak-avatar.is-square {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  border-radius: var(--ak-radius-sm);
+  font-size: 13px;
+}
+
+.ak-avatar.is-lg {
+  width: 52px;
+  height: 52px;
+  flex-basis: 52px;
+  border-radius: var(--ak-radius-md);
+  font-size: 18px;
+}
+
+.ak-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-xs);
+  background: var(--ak-surface-3);
+  color: var(--ak-ink-2);
+  font-family: var(--ak-font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* ======================================================================
+ * 5. Feedback Line, Alerts, Notes & Toasts
+ * ====================================================================== */
+
+.ak-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px 9px 14px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+  color: var(--ak-ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ak-status:empty {
+  display: none;
+}
+
+.ak-status-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ak-status-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--ak-radius-xs);
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.ak-status-close:hover {
+  opacity: 1;
+}
+
+.ak-status.is-info,
+.ak-alert.is-info,
+.ak-note.is-info {
+  border-color: var(--ak-primary-line);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
+}
+
+.ak-status.is-success,
+.ak-alert.is-success,
+.ak-note.is-success {
+  border-color: var(--ak-success-line);
+  background: var(--ak-success-soft);
+  color: var(--ak-success);
+}
+
+.ak-status.is-warning,
+.ak-alert.is-warning,
+.ak-note.is-warning {
+  border-color: var(--ak-warning-line);
+  background: var(--ak-warning-soft);
+  color: var(--ak-warning);
+}
+
+.ak-status.is-danger,
+.ak-alert.is-danger,
+.ak-note.is-danger {
+  border-color: var(--ak-danger-line);
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+}
+
+.ak-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+  color: var(--ak-ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ak-note {
+  padding: 11px 14px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+  color: var(--ak-ink-2);
+  font-size: var(--ak-fs-small);
+  line-height: 1.6;
+}
+
+.ak-note-title {
+  color: var(--ak-ink);
+  font-weight: 600;
+}
+
+.ak-note.is-success .ak-note-title { color: var(--ak-success); }
+.ak-note.is-warning .ak-note-title { color: var(--ak-warning); }
+.ak-note.is-danger .ak-note-title  { color: var(--ak-danger); }
+.ak-note.is-info .ak-note-title    { color: var(--ak-primary-text); }
+
+.ak-note-sub {
+  margin-top: 3px;
+  color: var(--ak-muted);
+}
+
+/* Toast stack */
+.ak-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--ak-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.ak-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  color: var(--ak-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  box-shadow: var(--ak-shadow-pop);
+  pointer-events: auto;
+}
+
+.ak-toast-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ak-primary);
+}
+
+.ak-toast.is-success .ak-toast-icon { color: var(--ak-success); }
+.ak-toast.is-warning .ak-toast-icon { color: var(--ak-warning); }
+.ak-toast.is-danger  .ak-toast-icon { color: var(--ak-danger); }
+.ak-toast.is-info    .ak-toast-icon { color: var(--ak-primary); }
+
+/* ======================================================================
+ * 6. Tables, Sorting, Pagination, Empty States & Skeletons
+ * ====================================================================== */
+
+.ak-table-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+}
+
+.ak-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ak-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ak-table th {
+  height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ak-border);
+  background: var(--ak-surface-2);
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ak-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ak-border);
+  color: var(--ak-ink-2);
+  vertical-align: middle;
+}
+
+.ak-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ak-table tbody tr:hover td {
+  background: var(--ak-hover);
+}
+
+.ak-table tbody tr.is-selected td {
+  background: var(--ak-primary-soft);
+}
+
+.ak-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.ak-table tbody tr.is-muted td {
+  color: var(--ak-faint);
+}
+
+.ak-table tbody tr.ak-empty-row:hover td {
+  background: transparent;
+}
+
+.ak-table .is-right {
+  text-align: right;
+}
+
+.ak-table .is-numeric {
+  font-family: var(--ak-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ak-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ak-cell-strong {
+  color: var(--ak-ink);
+  font-weight: 550;
+}
+
+.ak-cell-sub {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ak-row-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Sortable header button */
+.ak-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--ak-radius-badge);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ak-sort-btn:hover {
+  background: var(--ak-hover-shell);
+  color: var(--ak-ink);
+}
+
+.ak-sort-arrow {
+  display: inline-block;
+  color: var(--ak-primary);
+  font-size: 9px;
+  line-height: 1;
+}
+
+th[aria-sort="ascending"] .ak-sort-btn,
+th[aria-sort="descending"] .ak-sort-btn {
+  color: var(--ak-primary-text);
+}
+
+th[aria-sort="ascending"] .ak-sort-arrow::before {
+  content: "\25B2";
+}
+
+th[aria-sort="descending"] .ak-sort-arrow::before {
+  content: "\25BC";
+}
+
+/* Pagination footer */
+.ak-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ak-border);
+  background: var(--ak-surface);
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+}
+
+.ak-pager-total {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.ak-pager-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ak-pager-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ak-page-num {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--ak-radius-sm);
+  background: transparent;
+  color: var(--ak-ink-2);
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.ak-page-num:hover:not(:disabled) {
+  background: var(--ak-hover);
+}
+
+.ak-page-num.is-current,
+.ak-page-num[aria-current="page"] {
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
+  font-weight: 650;
+}
+
+.ak-page-num:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Empty state & Skeletons */
+.ak-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 20px;
+  border: 1px dashed var(--ak-border-strong);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface-2);
+  color: var(--ak-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.ak-table-card .ak-empty {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ak-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
+}
+
+.ak-empty-title {
+  color: var(--ak-ink);
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.ak-skeleton {
+  display: grid;
+  gap: 8px;
+}
+
+.ak-skeleton-line {
+  height: 16px;
+  border-radius: var(--ak-radius-xs);
+  background: var(--ak-surface-3);
+  animation: ak-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ak-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ======================================================================
+ * 7. Cards, Summary Strip, Card Grid & List View Switch
+ * ====================================================================== */
+
+.ak-card {
+  min-width: 0;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+}
+
+.ak-card.is-subtle {
+  background: var(--ak-surface-2);
+}
+
+.ak-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.ak-card-title {
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-card-title);
+  font-weight: 650;
+}
+
+.ak-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-card-body,
+.ak-card-section {
+  padding: 16px 18px;
+}
+
+.ak-card-section + .ak-card-section {
+  border-top: 1px solid var(--ak-border);
+}
+
+.ak-section-label {
+  margin-bottom: 10px;
+  color: var(--ak-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ak-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--ak-border);
+  background: var(--ak-surface-2);
+  border-radius: 0 0 var(--ak-radius-md) var(--ak-radius-md);
+}
+
+.ak-card-foot.is-end {
+  justify-content: flex-end;
+}
+
+.ak-form-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface-2);
+}
+
+/* Compact summary strip & progress bar */
+.ak-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+}
+
+.ak-summary-item {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ak-summary-key {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  font-weight: 550;
+}
+
+.ak-summary-val {
+  color: var(--ak-ink);
+  font-family: var(--ak-font-mono);
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ak-progress {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--ak-radius-xs);
+  background: var(--ak-surface-3);
+}
+
+.ak-progress > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ak-primary);
+  transition: width var(--ak-motion-base) var(--ak-ease);
+}
+
+.ak-progress.is-success > i { background: var(--ak-success); }
+.ak-progress.is-warning > i { background: var(--ak-warning); }
+.ak-progress.is-danger  > i { background: var(--ak-danger); }
+
+/* Card grid & Card/List dual view switch */
+.ak-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.ak-card-grid.is-auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.ak-entity-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.ak-entity-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  transition: border-color var(--ak-motion-fast) ease;
+}
+
+.ak-entity-card:hover {
+  border-color: var(--ak-border-strong);
+}
+
+.ak-entity-card.is-muted {
+  background: var(--ak-surface-2);
+}
+
+.ak-entity-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ak-entity-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ak-entity-name {
+  overflow: hidden;
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-card-title);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ak-entity-sub {
+  overflow: hidden;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ak-entity-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.ak-entity-metrics > div {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+}
+
+.ak-entity-metrics dt {
+  color: var(--ak-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.ak-entity-metrics dd {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ak-ink);
+  font-family: var(--ak-font-mono);
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ak-entity-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--ak-border);
+}
+
+/* List view variant: collapses entity card into one dense row while preserving all actions */
+.ak-entity-list .ak-entity-card,
+.ak-entity-card.is-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+}
+
+.ak-entity-list .ak-entity-metrics > div,
+.ak-entity-card.is-list .ak-entity-metrics > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+}
+
+.ak-entity-list .ak-entity-metrics dd,
+.ak-entity-card.is-list .ak-entity-metrics dd {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.ak-entity-list .ak-entity-card-foot,
+.ak-entity-card.is-list .ak-entity-card-foot {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+@container (min-width: 820px) {
+  .ak-entity-list .ak-entity-card,
+  .ak-entity-card.is-list {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) auto;
+  }
+
+  .ak-entity-list .ak-entity-card-foot,
+  .ak-entity-card.is-list .ak-entity-card-foot {
+    justify-content: flex-end;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* ======================================================================
+ * 8. Centered Blurred Dialogs (with radius & scrollbar centering fixes)
+ * ====================================================================== */
+
+/*
+ * Note: `.ak-modal` intentionally does NOT set `scrollbar-gutter: stable`,
+ * which would push centered dialog content off-center by half a scrollbar width.
+ * `overflow: hidden` keeps the 16px corner radius intact across head, body, and foot.
+ */
+.ak-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ak-z-modal);
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 24px 16px;
+  background: var(--ak-scrim);
+  -webkit-backdrop-filter: blur(var(--ak-backdrop-blur));
+  backdrop-filter: blur(var(--ak-backdrop-blur));
+}
+
+.ak-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-lg);
+  background: var(--ak-surface);
+  color: var(--ak-ink);
+  box-shadow: var(--ak-shadow-modal);
+}
+
+.ak-modal.is-sm { width: min(420px, 100%); }
+.ak-modal.is-lg { width: min(760px, 100%); }
+.ak-modal.is-xl { width: min(960px, 100%); }
+
+.ak-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex: none;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 16px 14px 22px;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.ak-modal-titles {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.ak-modal-title {
+  color: var(--ak-ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ak-modal-subtitle {
+  margin-top: 3px;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ak-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ak-scrollbar) transparent;
+}
+
+.ak-modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ak-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ak-modal-body::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-scrollbar);
+  background-clip: padding-box;
+}
+
+.ak-modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--ak-scrollbar-hover);
+  background-clip: padding-box;
+}
+
+.ak-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  gap: 8px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--ak-border);
+  background: var(--ak-surface-2);
+}
+
+.ak-modal-foot .is-left {
+  margin-right: auto;
+}
+
+/* ======================================================================
+ * 9. Tabs (Settings & Detail Views)
+ * ====================================================================== */
+
+.ak-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--ak-border);
+  scrollbar-width: none;
+}
+
+.ak-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ak-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 40px;
+  margin-bottom: -1px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--ak-radius-sm) var(--ak-radius-sm) 0 0;
+  background: transparent;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-base);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ak-motion-fast) ease,
+    color var(--ak-motion-fast) ease,
+    border-color var(--ak-motion-fast) ease;
+}
+
+.ak-tab:hover:not(:disabled) {
+  background: var(--ak-hover);
+  color: var(--ak-ink);
+  text-decoration: none;
+}
+
+.ak-tab.is-active,
+.ak-tab[aria-selected="true"] {
+  border-bottom-color: var(--ak-primary);
+  color: var(--ak-primary-text);
+  font-weight: 600;
+}
+
+.ak-tab:focus-visible {
+  outline: 2px solid var(--ak-primary);
+  outline-offset: -2px;
+}
+
+.ak-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ak-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--ak-radius-badge);
+  background: var(--ak-surface-3);
+  color: var(--ak-muted);
+  font-family: var(--ak-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ak-tab.is-active .ak-tab-count,
+.ak-tab[aria-selected="true"] .ak-tab-count {
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
+}
+
+/* ======================================================================
+ * 10. Dropdown Menus, Key-Value Facts & Code Blocks
+ * ====================================================================== */
+
+.ak-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.ak-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: var(--ak-z-dropdown);
+  min-width: 210px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow-pop);
+}
+
+.ak-menu.is-left {
+  right: auto;
+  left: 0;
+}
+
+.ak-menu-meta {
+  padding: 8px 10px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.ak-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--ak-radius-sm);
+  background: transparent;
+  color: var(--ak-ink-2);
+  font-size: 13px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ak-motion-fast) ease, color var(--ak-motion-fast) ease;
+}
+
+.ak-menu-item:hover:not(:disabled) {
+  background: var(--ak-hover);
+  color: var(--ak-ink);
+  text-decoration: none;
+}
+
+.ak-menu-item.is-danger {
+  color: var(--ak-danger);
+}
+
+.ak-menu-item.is-danger:hover:not(:disabled) {
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+}
+
+.ak-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ak-menu-divider {
+  margin: 5px 4px;
+  border: 0;
+  border-top: 1px solid var(--ak-border);
+}
+
+/* Key-value facts */
+.ak-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.ak-facts dt {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+}
+
+.ak-facts dd {
+  margin-top: 2px;
+  color: var(--ak-ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.ak-setting-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.ak-setting-list > div:last-child {
+  border-bottom: 0;
+}
+
+.ak-setting-list dt {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+}
+
+.ak-setting-list dd {
+  min-width: 0;
+  color: var(--ak-ink);
+  font-size: var(--ak-fs-small);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ak-kv-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+}
+
+/* Code block (docs & config snippets) */
+.ak-code-block {
+  overflow: hidden;
+  border: 1px solid var(--ak-code-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-code-bg);
+  color: var(--ak-code-ink);
+}
+
+.ak-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ak-code-border);
+  font-family: var(--ak-font-mono);
+  font-size: 11.5px;
+  color: #9bb1cf;
+}
+
+.ak-code-block pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: var(--ak-fs-small);
+  line-height: 1.6;
+}
+
+/* ======================================================================
+ * 11. Responsive Component Overrides
+ * ====================================================================== */
+
+@media (max-width: 1279.98px) {
+  .ak-card-grid:not(.is-auto) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ak-card-grid:not(.is-auto),
+  .ak-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ak-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .ak-card-head,
+  .ak-card-body,
+  .ak-card-section,
+  .ak-card-foot {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Bottom sheet dialog on mobile */
+  .ak-modal-backdrop {
+    align-items: end;
+    padding: 12px 8px 0;
+  }
+
+  .ak-modal,
+  .ak-modal.is-sm,
+  .ak-modal.is-lg,
+  .ak-modal.is-xl {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: var(--ak-radius-lg) var(--ak-radius-lg) 0 0;
+  }
+
+  .ak-modal-head,
+  .ak-modal-body,
+  .ak-modal-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ak-modal-foot {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .ak-pager-total {
+    flex-basis: 100%;
+  }
+
+  .ak-toasts {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-btn,
+  .ak-icon-btn,
+  .ak-input,
+  .ak-select,
+  .ak-textarea,
+  .ak-checkbox,
+  .ak-checkbox::after,
+  .ak-switch,
+  .ak-switch::after,
+  .ak-stat-chip,
+  .ak-filter-select-wrap,
+  .ak-segmented button,
+  .ak-segmented a,
+  .ak-tab,
+  .ak-menu-item,
+  .ak-entity-card,
+  .ak-progress > i {
+    transition: none;
+  }
+
+  .ak-skeleton-line {
+    animation: none;
+  }
+}

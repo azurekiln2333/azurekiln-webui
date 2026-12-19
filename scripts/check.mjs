@@ -1,0 +1,207 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { generateBundles } from "./build.mjs";
+
+const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const srcDir = join(rootDir, "src");
+const pkg = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
+
+const expectedLayers = ["tokens.css", "base.css", "layout.css", "components.css", "transitions.css"];
+const allSrcFiles = [...expectedLayers, "index.css", "layered.css"];
+
+const errors = [];
+
+function fail(message) {
+  errors.push(message);
+}
+
+function stripCssCommentsAndStrings(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/"(?:\\.|[^"\\])*"/g, '""')
+    .replace(/'(?:\\.|[^'\\])*'/g, "''");
+}
+
+function checkBalancedDelimiters(label, css) {
+  const cleaned = stripCssCommentsAndStrings(css);
+  let braces = 0;
+  let parens = 0;
+  for (let i = 0; i < cleaned.length; i += 1) {
+    const ch = cleaned[i];
+    if (ch === "{") braces += 1;
+    else if (ch === "}") braces -= 1;
+    else if (ch === "(") parens += 1;
+    else if (ch === ")") parens -= 1;
+    if (braces < 0) {
+      fail(`${label}: unexpected closing '}'`);
+      return;
+    }
+    if (parens < 0) {
+      fail(`${label}: unexpected closing ')'`);
+      return;
+    }
+  }
+  if (braces !== 0) fail(`${label}: unbalanced braces (${braces})`);
+  if (parens !== 0) fail(`${label}: unbalanced parentheses (${parens})`);
+}
+
+function extractCustomPropertyMap(blockText) {
+  const map = new Map();
+  const re = /(--ak-[a-z0-9-]+)\s*:\s*([^;]+);/g;
+  let m;
+  while ((m = re.exec(blockText)) !== null) {
+    map.set(m[1], m[2].trim());
+  }
+  return map;
+}
+
+function extractBlockAfter(css, marker) {
+  const idx = css.indexOf(marker);
+  if (idx === -1) return null;
+  const openIdx = css.indexOf("{", idx + marker.length);
+  if (openIdx === -1) return null;
+  let depth = 0;
+  for (let i = openIdx; i < css.length; i += 1) {
+    if (css[i] === "{") depth += 1;
+    else if (css[i] === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return css.slice(openIdx + 1, i);
+      }
+    }
+  }
+  return null;
+}
+
+// 1. Verify package.json exports targets exist
+for (const [key, target] of Object.entries(pkg.exports ?? {})) {
+  if (typeof target !== "string") continue;
+  const fullPath = resolve(rootDir, target);
+  if (!existsSync(fullPath)) {
+    fail(`package.json export "${key}" -> "${target}" does not exist`);
+  }
+}
+
+// 2. Verify all src CSS files exist and have balanced delimiters
+const cssByFile = new Map();
+for (const file of allSrcFiles) {
+  const fullPath = join(srcDir, file);
+  if (!existsSync(fullPath)) {
+    fail(`missing source file: src/${file}`);
+    continue;
+  }
+  const content = readFileSync(fullPath, "utf8");
+  cssByFile.set(file, content);
+  checkBalancedDelimiters(`src/${file}`, content);
+}
+
+// 3. Verify token definitions & light/dark parity
+const tokensCss = cssByFile.get("tokens.css") ?? "";
+const definedTokens = new Set();
+for (const match of tokensCss.matchAll(/(--ak-[a-z0-9-]+)\s*:/g)) {
+  definedTokens.add(match[1]);
+}
+
+const osDarkBlock = extractBlockAfter(tokensCss, ':root:not([data-theme="light"])');
+const attrDarkBlock = extractBlockAfter(tokensCss, ':root[data-theme="dark"]');
+
+if (!osDarkBlock) fail('src/tokens.css: missing @media prefers-color-scheme :root:not([data-theme="light"]) block');
+if (!attrDarkBlock) fail('src/tokens.css: missing :root[data-theme="dark"] block');
+
+if (osDarkBlock && attrDarkBlock) {
+  const osDarkMap = extractCustomPropertyMap(osDarkBlock);
+  const attrDarkMap = extractCustomPropertyMap(attrDarkBlock);
+  for (const [k, v] of osDarkMap.entries()) {
+    if (!attrDarkMap.has(k)) {
+      fail(`src/tokens.css: dark token ${k} missing from :root[data-theme="dark"]`);
+    } else if (attrDarkMap.get(k) !== v) {
+      fail(`src/tokens.css: dark token ${k} differs between OS media query and [data-theme="dark"]`);
+    }
+  }
+  for (const k of attrDarkMap.keys()) {
+    if (!osDarkMap.has(k)) {
+      fail(`src/tokens.css: dark token ${k} missing from prefers-color-scheme dark block`);
+    }
+  }
+}
+
+// 4. Verify every var(--ak-*) reference exists in tokens.css
+for (const [file, content] of cssByFile.entries()) {
+  const cleaned = stripCssCommentsAndStrings(content);
+  for (const match of cleaned.matchAll(/var\(\s*(--ak-[a-z0-9-]+)/g)) {
+    const token = match[1];
+    if (!definedTokens.has(token)) {
+      fail(`src/${file}: undefined token reference ${token}`);
+    }
+  }
+}
+
+// 5. Enforce "no AI look" & dialog centering guardrails
+for (const [file, content] of cssByFile.entries()) {
+  const cleaned = stripCssCommentsAndStrings(content);
+  if (/(?:linear|radial|conic)-gradient\s*\(/i.test(cleaned)) {
+    fail(`src/${file}: gradients are forbidden by AzureKiln design standard`);
+  }
+  if (/scrollbar-gutter\s*:\s*stable/i.test(cleaned)) {
+    fail(`src/${file}: scrollbar-gutter: stable is forbidden (shifts centered dialogs)`);
+  }
+  for (const match of cleaned.matchAll(/border-radius\s*:\s*([^;]+);/gi)) {
+    const val = match[1];
+    for (const pxMatch of val.matchAll(/(\d+(?:\.\d+)?)px/g)) {
+      const px = Number(pxMatch[1]);
+      if (px > 16 && px !== 9999) {
+        fail(`src/${file}: border-radius ${px}px violates MD3 scale (max 16px, or 9999px for switches/avatars)`);
+      }
+    }
+  }
+}
+
+// 6. Verify index.css and layered.css import the exact same ordered layers
+function extractImportFiles(css) {
+  return [...css.matchAll(/@import\s+"\.\/([^"]+)"/g)].map((m) => m[1]);
+}
+
+const indexImports = extractImportFiles(cssByFile.get("index.css") ?? "");
+const layeredImports = extractImportFiles(cssByFile.get("layered.css") ?? "");
+if (JSON.stringify(indexImports) !== JSON.stringify(expectedLayers)) {
+  fail(`src/index.css imports mismatch: got [${indexImports.join(", ")}]`);
+}
+if (JSON.stringify(layeredImports) !== JSON.stringify(expectedLayers)) {
+  fail(`src/layered.css imports mismatch: got [${layeredImports.join(", ")}]`);
+}
+
+// 7. Verify in-memory bundle generation succeeds and stays well-formed
+try {
+  const { flatBundle, layeredBundle } = generateBundles();
+  if (flatBundle.length < 1000) fail("generated flat bundle unexpectedly small");
+  if (layeredBundle.length < 1000) fail("generated layered bundle unexpectedly small");
+  checkBalancedDelimiters("bundle:azurekiln-webui.css", flatBundle);
+  checkBalancedDelimiters("bundle:azurekiln-webui.layered.css", layeredBundle);
+  if (!layeredBundle.includes("@layer azurekiln.tokens")) {
+    fail("generated layered bundle missing @layer azurekiln.tokens declaration");
+  }
+} catch (err) {
+  fail(`bundle generation failed: ${err instanceof Error ? err.message : String(err)}`);
+}
+
+// 8. Verify preview files exist (if preview directory exists)
+if (existsSync(join(rootDir, "preview"))) {
+  for (const rel of ["preview/index.html", "preview/preview.js"]) {
+    if (!existsSync(join(rootDir, rel))) {
+      fail(`missing preview asset: ${rel}`);
+    }
+  }
+}
+
+if (errors.length > 0) {
+  console.error("azurekiln-webui checks FAILED:");
+  for (const err of errors) {
+    console.error(`  - ${err}`);
+  }
+  process.exit(1);
+}
+
+console.log(
+  `azurekiln-webui checks PASSED (${allSrcFiles.length} CSS files, ${definedTokens.size} tokens, light/dark parity OK, MD3 & no-AI-look rules OK)`
+);

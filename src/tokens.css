@@ -1,0 +1,318 @@
+/*
+ * @azurekiln/webui — Design Tokens (Layer 1)
+ *
+ * Single source of truth for AzureKiln's blue-white Material 3 design system:
+ *   - Surfaces: cool paper shell (#eef3fb), flat crisp panels (#ffffff), 1px borders
+ *   - Brand: blue primary (#0052cc / #003d9b), MD3 primary-fixed (#dae2ff)
+ *   - Shape: strict MD3 corner scale (4 / 8 / 12 / 16px; full only for switches & circular avatars)
+ *   - Dark mode: declared twice on purpose:
+ *       1. OS preference unless light is pinned -> :root:not([data-theme="light"])
+ *       2. Explicit user/app choice             -> :root[data-theme="dark"]
+ *     Setting `data-theme="light"` on `<html>` therefore always beats the OS preference.
+ *
+ * Brand override hooks (override these in your app stylesheet without touching component rules):
+ *   --ak-primary, --ak-primary-strong, --ak-primary-soft, --ak-primary-fixed, --ak-primary-text,
+ *   --ak-primary-line, --ak-on-primary, --ak-focus-ring,
+ *   --ak-font-sans, --ak-font-mono,
+ *   --ak-topbar-h, --ak-sidebar-w, --ak-sidebar-collapsed-w
+ */
+
+:root {
+  /* ---------- Typography ---------- */
+  --ak-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --ak-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  --ak-fs-base: 13.5px;
+  --ak-fs-page-title: 18px;
+  --ak-fs-card-title: 14.5px;
+  --ak-fs-small: 12.5px;
+  --ak-fs-xs: 12px;
+  --ak-lh-base: 1.5;
+
+  /* ---------- Surfaces ---------- */
+  --ak-bg: #eef3fb;           /* shell behind topbar + sidebar */
+  --ak-surface: #ffffff;      /* content inset, cards, inputs, modals */
+  --ak-surface-2: #f6f8fc;    /* filter card, table header, card/modal footers */
+  --ak-surface-3: #edf1f8;    /* segmented track, subtle badge/kbd fills */
+  --ak-hover: #f2f6fd;        /* row & nav hover */
+  --ak-hover-shell: rgba(0, 61, 155, 0.06);
+  --ak-border: #e1e7f1;
+  --ak-border-strong: #ccd5e4;
+  --ak-border-hover: #b5c3da;
+
+  /* ---------- Text ---------- */
+  --ak-ink: #191c1e;
+  --ak-ink-2: #3d4352;
+  --ak-muted: #61708a;
+  --ak-faint: #758299;
+
+  /* ---------- Brand / Primary (override points) ---------- */
+  --ak-primary: #0052cc;
+  --ak-primary-strong: #003d9b;
+  --ak-primary-soft: #eaf2ff;
+  --ak-primary-fixed: #dae2ff; /* MD3 primary-fixed: active nav / selected segment */
+  --ak-primary-text: #003d9b;  /* accessible text on soft/fixed/surface */
+  --ak-primary-line: #c9dbf8;
+  --ak-on-primary: #ffffff;
+  --ak-focus-ring: rgba(0, 82, 204, 0.22);
+
+  /* ---------- Semantic Status ---------- */
+  --ak-success: #1f7a52;
+  --ak-success-soft: #e4f6ec;
+  --ak-success-line: #bfe4cf;
+
+  --ak-warning: #96650a;
+  --ak-warning-soft: #fff4e0;
+  --ak-warning-line: #f0d7a3;
+
+  --ak-danger: #b3363b;
+  --ak-danger-soft: #ffeded;
+  --ak-danger-line: #f2c3c5;
+
+  --ak-violet: #6646d1;
+  --ak-violet-soft: #f1ecff;
+  --ak-violet-line: #d9cffb;
+
+  --ak-sky: #0a7fbf;
+  --ak-sky-soft: #e5f4fc;
+  --ak-sky-line: #b9e1f5;
+
+  /* ---------- Stat-chip Accent Bars ---------- */
+  --ak-bar-primary: #0052cc;
+  --ak-bar-success: #22a06b;
+  --ak-bar-danger: #d9474e;
+  --ak-bar-warning: #e2a53a;
+  --ak-bar-neutral: #9aa6bd;
+  --ak-bar-violet: #7c5cf0;
+  --ak-bar-sky: #1aa3e8;
+
+  /* ---------- Code Surface ---------- */
+  --ak-code-bg: #0f1d33;
+  --ak-code-ink: #e3ebf7;
+  --ak-code-border: #1e3252;
+
+  /* ---------- Controls & Scrollbars ---------- */
+  --ak-switch-track: #c5cfdf;
+  --ak-checkbox-border: #9aa6bd;
+  --ak-scrollbar: #93a5c0;
+  --ak-scrollbar-hover: #7489a8;
+  --ak-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2361708a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* ---------- Material 3 Corner Scale ---------- */
+  --ak-radius-xs: 4px;     /* checkboxes, inline code, kbd */
+  --ak-radius-badge: 6px;  /* badges, inner segment buttons */
+  --ak-radius-sm: 8px;     /* buttons, inputs, chips, nav items */
+  --ak-radius-md: 12px;    /* cards, tables, filter card, menus, toasts */
+  --ak-radius-lg: 16px;    /* content inset, dialogs */
+  --ak-radius-full: 9999px;/* switches and circular avatars ONLY */
+
+  /* ---------- Depth (restrained: inset & pop-overs only) ---------- */
+  --ak-shadow-inset: 0 1px 2px rgba(16, 36, 80, 0.06), 0 0 0 1px rgba(16, 36, 80, 0.05);
+  --ak-shadow-card: 0 1px 2px rgba(16, 36, 80, 0.04);
+  --ak-shadow-pop: 0 10px 28px rgba(16, 36, 80, 0.14), 0 0 0 1px rgba(16, 36, 80, 0.06);
+  --ak-shadow-modal: 0 18px 48px rgba(15, 30, 60, 0.18);
+
+  /* ---------- Overlays ---------- */
+  --ak-scrim: rgba(15, 30, 60, 0.32);
+  --ak-scrim-strong: rgba(3, 8, 18, 0.6);
+  --ak-backdrop-blur: 6px;
+
+  /* ---------- Shell & Control Geometry ---------- */
+  --ak-topbar-h: 56px;
+  --ak-sidebar-w: 236px;
+  --ak-sidebar-collapsed-w: 68px;
+  --ak-sidebar-drawer-w: 272px;
+  --ak-drawer-max-w: calc(100% - 48px);
+
+  --ak-control-h: 36px;
+  --ak-control-h-btn: 34px;
+  --ak-control-h-sm: 28px;
+  --ak-control-h-lg: 42px;
+
+  /* ---------- Spacing Scale ---------- */
+  --ak-space-1: 4px;
+  --ak-space-2: 8px;
+  --ak-space-3: 12px;
+  --ak-space-4: 16px;
+  --ak-space-5: 20px;
+  --ak-space-6: 24px;
+
+  /* ---------- Motion ---------- */
+  --ak-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ak-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ak-motion-fast: 140ms;
+  --ak-motion-base: 160ms;
+  --ak-motion-shell: 220ms;
+  --ak-motion-drawer: 240ms;
+  --ak-motion-label: 180ms;
+  --ak-motion-pop: 200ms;
+  --ak-motion-page: 150ms;
+  --ak-motion-tab: 140ms;
+  --ak-motion-dropdown: 140ms;
+  --ak-motion-toast: 220ms;
+  --ak-motion-fade: 160ms;
+
+  /* ---------- Stacking ---------- */
+  --ak-z-sticky: 10;
+  --ak-z-tooltip: 30;
+  --ak-z-overlay: 45;
+  --ak-z-drawer: 50;
+  --ak-z-dropdown: 60;
+  --ak-z-toast: 80;
+  --ak-z-modal: 100;
+
+  color-scheme: light;
+}
+
+/* Explicit light pin beats OS dark mode. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Dark mode declaration #1: follows OS preference unless light is pinned. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ak-bg: #0d1016;
+    --ak-surface: #151c28;
+    --ak-surface-2: #1b2432;
+    --ak-surface-3: #232e40;
+    --ak-hover: #202b3b;
+    --ak-hover-shell: rgba(165, 198, 255, 0.08);
+    --ak-border: #2b374b;
+    --ak-border-strong: #40516b;
+    --ak-border-hover: #536888;
+
+    --ak-ink: #eaf0fa;
+    --ak-ink-2: #c5d2e4;
+    --ak-muted: #a1b0c7;
+    --ak-faint: #8898b1;
+
+    --ak-primary: #2467d2;
+    --ak-primary-strong: #1b59bd;
+    --ak-primary-soft: #1b3052;
+    --ak-primary-fixed: #233d67;
+    --ak-primary-text: #a5c6ff;
+    --ak-primary-line: #2d4c80;
+    --ak-on-primary: #ffffff;
+    --ak-focus-ring: rgba(105, 165, 255, 0.28);
+
+    --ak-success: #66d5a0;
+    --ak-success-soft: #13362c;
+    --ak-success-line: #215948;
+
+    --ak-warning: #f6be69;
+    --ak-warning-soft: #3c2c17;
+    --ak-warning-line: #614723;
+
+    --ak-danger: #ff9498;
+    --ak-danger-soft: #411f26;
+    --ak-danger-line: #6d303c;
+
+    --ak-violet: #b6a2ff;
+    --ak-violet-soft: #271f47;
+    --ak-violet-line: #443578;
+
+    --ak-sky: #65c6f8;
+    --ak-sky-soft: #143245;
+    --ak-sky-line: #225372;
+
+    --ak-bar-primary: #4c8df5;
+    --ak-bar-success: #45c78b;
+    --ak-bar-danger: #f06e74;
+    --ak-bar-warning: #f0b65a;
+    --ak-bar-neutral: #7788a3;
+    --ak-bar-violet: #9e86ff;
+    --ak-bar-sky: #4cb9f2;
+
+    --ak-code-bg: #0b1220;
+    --ak-code-ink: #e3ebf7;
+    --ak-code-border: #233148;
+
+    --ak-switch-track: #3a4962;
+    --ak-checkbox-border: #5a6d8a;
+    --ak-scrollbar: #55708c;
+    --ak-scrollbar-hover: #6b8aa8;
+    --ak-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1b0c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    --ak-shadow-inset: 0 1px 2px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --ak-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --ak-shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --ak-shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.58);
+    --ak-scrim: rgba(3, 8, 18, 0.6);
+
+    color-scheme: dark;
+  }
+}
+
+/* Dark mode declaration #2: explicit [data-theme="dark"] toggle. */
+:root[data-theme="dark"] {
+  --ak-bg: #0d1016;
+  --ak-surface: #151c28;
+  --ak-surface-2: #1b2432;
+  --ak-surface-3: #232e40;
+  --ak-hover: #202b3b;
+  --ak-hover-shell: rgba(165, 198, 255, 0.08);
+  --ak-border: #2b374b;
+  --ak-border-strong: #40516b;
+  --ak-border-hover: #536888;
+
+  --ak-ink: #eaf0fa;
+  --ak-ink-2: #c5d2e4;
+  --ak-muted: #a1b0c7;
+  --ak-faint: #8898b1;
+
+  --ak-primary: #2467d2;
+  --ak-primary-strong: #1b59bd;
+  --ak-primary-soft: #1b3052;
+  --ak-primary-fixed: #233d67;
+  --ak-primary-text: #a5c6ff;
+  --ak-primary-line: #2d4c80;
+  --ak-on-primary: #ffffff;
+  --ak-focus-ring: rgba(105, 165, 255, 0.28);
+
+  --ak-success: #66d5a0;
+  --ak-success-soft: #13362c;
+  --ak-success-line: #215948;
+
+  --ak-warning: #f6be69;
+  --ak-warning-soft: #3c2c17;
+  --ak-warning-line: #614723;
+
+  --ak-danger: #ff9498;
+  --ak-danger-soft: #411f26;
+  --ak-danger-line: #6d303c;
+
+  --ak-violet: #b6a2ff;
+  --ak-violet-soft: #271f47;
+  --ak-violet-line: #443578;
+
+  --ak-sky: #65c6f8;
+  --ak-sky-soft: #143245;
+  --ak-sky-line: #225372;
+
+  --ak-bar-primary: #4c8df5;
+  --ak-bar-success: #45c78b;
+  --ak-bar-danger: #f06e74;
+  --ak-bar-warning: #f0b65a;
+  --ak-bar-neutral: #7788a3;
+  --ak-bar-violet: #9e86ff;
+  --ak-bar-sky: #4cb9f2;
+
+  --ak-code-bg: #0b1220;
+  --ak-code-ink: #e3ebf7;
+  --ak-code-border: #233148;
+
+  --ak-switch-track: #3a4962;
+  --ak-checkbox-border: #5a6d8a;
+  --ak-scrollbar: #55708c;
+  --ak-scrollbar-hover: #6b8aa8;
+  --ak-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1b0c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  --ak-shadow-inset: 0 1px 2px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --ak-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ak-shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ak-shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.58);
+  --ak-scrim: rgba(3, 8, 18, 0.6);
+
+  color-scheme: dark;
+}
