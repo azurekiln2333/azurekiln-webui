@@ -22,6 +22,7 @@
     "./icons.css": "./src/icons.css",
     "./icons.layered.css": "./src/icons.layered.css",
     "./icons.svg": "./src/icons.svg",
+    "./lucide-map.json": "./src/lucide-map.json",
     "./package.json": "./package.json"
   },
   "files": [

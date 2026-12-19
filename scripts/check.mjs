@@ -7,7 +7,8 @@ import {
   renderIconsCatalogJson,
   renderIconsCss,
   renderIconsLayeredCss,
-  renderIconsSpriteSvg
+  renderIconsSpriteSvg,
+  renderLucideMapJson
 } from "./gen-icons.mjs";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -188,6 +189,7 @@ if (JSON.stringify(layeredImports) !== JSON.stringify(expectedLayers)) {
 
 // 7. Verify icon data integrity and generated artifact sync
 const seenIcons = new Set();
+const seenLucide = new Set();
 for (const icon of ICONS) {
   if (!/^[a-z0-9-]+$/.test(icon.name)) {
     fail(`scripts/icons-data.mjs: invalid icon name "${icon.name}"`);
@@ -196,6 +198,12 @@ for (const icon of ICONS) {
     fail(`scripts/icons-data.mjs: duplicate icon name "${icon.name}"`);
   }
   seenIcons.add(icon.name);
+  for (const lucideName of icon.lucide || []) {
+    if (seenLucide.has(lucideName)) {
+      fail(`scripts/icons-data.mjs: duplicate Lucide mapping "${lucideName}"`);
+    }
+    seenLucide.add(lucideName);
+  }
   if (!Array.isArray(icon.paths) || icon.paths.length === 0) {
     fail(`scripts/icons-data.mjs: icon "${icon.name}" has no SVG paths`);
   }
@@ -205,6 +213,7 @@ const generatedSyncPairs = [
   ["src/icons.css", renderIconsCss()],
   ["src/icons.layered.css", renderIconsLayeredCss()],
   ["src/icons.svg", renderIconsSpriteSvg()],
+  ["src/lucide-map.json", renderLucideMapJson()],
   ["preview/icons-catalog.json", renderIconsCatalogJson()]
 ];
 
@@ -219,12 +228,14 @@ for (const [relPath, expected] of generatedSyncPairs) {
 
 // 8. Verify in-memory bundle generation succeeds and stays well-formed
 try {
-  const { flatBundle, layeredBundle, iconsBundle, iconsLayeredBundle, iconsSprite } = generateBundles();
+  const { flatBundle, layeredBundle, iconsBundle, iconsLayeredBundle, iconsSprite, lucideMap } = generateBundles();
   if (flatBundle.length < 1000) fail("generated flat bundle unexpectedly small");
   if (layeredBundle.length < 1000) fail("generated layered bundle unexpectedly small");
   if (iconsBundle.length < 1000) fail("generated icons bundle unexpectedly small");
   if (iconsLayeredBundle.length < 1000) fail("generated layered icons bundle unexpectedly small");
   if (!iconsSprite.includes("<symbol id=\"ak-search\"")) fail("generated icons SVG sprite missing symbols");
+  const parsedLucide = JSON.parse(lucideMap);
+  if (Object.keys(parsedLucide).length < 95) fail("lucide-map.json unexpectedly small");
   checkBalancedDelimiters("bundle:azurekiln-webui.css", flatBundle);
   checkBalancedDelimiters("bundle:azurekiln-webui.layered.css", layeredBundle);
   checkBalancedDelimiters("bundle:azurekiln-webui-icons.css", iconsBundle);
