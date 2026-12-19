@@ -101,10 +101,22 @@ export function renderIconsSpriteSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${symbols}\n</svg>\n`;
 }
 
+export function renderLucideMapJson() {
+  const entries = [];
+  for (const icon of ICONS) {
+    for (const lucideName of icon.lucide || []) {
+      entries.push([lucideName, icon.name]);
+    }
+  }
+  entries.sort((a, b) => a[0].localeCompare(b[0]));
+  return JSON.stringify(Object.fromEntries(entries), null, 2) + "\n";
+}
+
 export function renderIconsCatalogJson() {
-  const items = ICONS.map(({ name, category, keywords }) => ({
+  const items = ICONS.map(({ name, category, lucide, keywords }) => ({
     name,
     category,
+    lucide: lucide || [],
     keywords
   }));
   return JSON.stringify(items, null, 2) + "\n";
@@ -116,12 +128,16 @@ if (isMain) {
   const cssPath = join(srcDir, "icons.css");
   const layeredPath = join(srcDir, "icons.layered.css");
   const spritePath = join(srcDir, "icons.svg");
+  const lucideMapPath = join(srcDir, "lucide-map.json");
   const catalogPath = join(rootDir, "preview", "icons-catalog.json");
 
   writeFileSync(cssPath, renderIconsCss(), "utf8");
   writeFileSync(layeredPath, renderIconsLayeredCss(), "utf8");
   writeFileSync(spritePath, renderIconsSpriteSvg(), "utf8");
+  writeFileSync(lucideMapPath, renderLucideMapJson(), "utf8");
   writeFileSync(catalogPath, renderIconsCatalogJson(), "utf8");
 
-  console.log(`Generated ${ICONS.length} solid icons -> src/icons.css, src/icons.layered.css, src/icons.svg, preview/icons-catalog.json`);
+  console.log(
+    `Generated ${ICONS.length} solid icons -> src/icons.css, src/icons.layered.css, src/icons.svg, src/lucide-map.json, preview/icons-catalog.json`
+  );
 }
