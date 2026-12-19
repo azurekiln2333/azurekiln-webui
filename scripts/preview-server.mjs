@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { dirname, extname, join, normalize, resolve } from "node:path";
+import { dirname, extname, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,7 +20,14 @@ const mimeTypes = {
 
 const server = createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
-  const requested = urlPath === "/" ? "/preview/index.html" : urlPath;
+
+  if (urlPath === "/" || urlPath === "/preview") {
+    res.writeHead(302, { Location: "/preview/" });
+    res.end();
+    return;
+  }
+
+  const requested = urlPath === "/preview/" ? "/preview/index.html" : urlPath;
   const safePath = normalize(requested).replace(/^(\.\.(\/|\\|$))+/, "");
   const fullPath = resolve(rootDir, "." + safePath);
 
@@ -36,5 +43,5 @@ const server = createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`AzureKiln WebUI preview listening at http://${host}:${port}/`);
+  console.log(`AzureKiln WebUI preview listening at http://${host}:${port}/preview/`);
 });

@@ -1,0 +1,612 @@
+[
+  {
+    "name": "plus",
+    "category": "action",
+    "keywords": [
+      "add",
+      "create",
+      "new",
+      "新建",
+      "添加"
+    ]
+  },
+  {
+    "name": "x",
+    "category": "action",
+    "keywords": [
+      "close",
+      "cancel",
+      "dismiss",
+      "关闭",
+      "取消"
+    ]
+  },
+  {
+    "name": "check",
+    "category": "action",
+    "keywords": [
+      "ok",
+      "done",
+      "confirm",
+      "确认",
+      "完成"
+    ]
+  },
+  {
+    "name": "refresh",
+    "category": "action",
+    "keywords": [
+      "reload",
+      "sync",
+      "刷新",
+      "同步"
+    ]
+  },
+  {
+    "name": "search",
+    "category": "action",
+    "keywords": [
+      "find",
+      "query",
+      "搜索",
+      "查找"
+    ]
+  },
+  {
+    "name": "filter",
+    "category": "action",
+    "keywords": [
+      "funnel",
+      "筛选",
+      "过滤"
+    ]
+  },
+  {
+    "name": "edit",
+    "category": "action",
+    "keywords": [
+      "pencil",
+      "modify",
+      "编辑",
+      "修改"
+    ]
+  },
+  {
+    "name": "trash",
+    "category": "action",
+    "keywords": [
+      "delete",
+      "remove",
+      "删除",
+      "回收"
+    ]
+  },
+  {
+    "name": "copy",
+    "category": "action",
+    "keywords": [
+      "clipboard",
+      "duplicate",
+      "复制"
+    ]
+  },
+  {
+    "name": "download",
+    "category": "action",
+    "keywords": [
+      "export",
+      "save",
+      "下载",
+      "导出"
+    ]
+  },
+  {
+    "name": "upload",
+    "category": "action",
+    "keywords": [
+      "import",
+      "上传",
+      "导入"
+    ]
+  },
+  {
+    "name": "more",
+    "category": "action",
+    "keywords": [
+      "ellipsis",
+      "menu",
+      "更多"
+    ]
+  },
+  {
+    "name": "external",
+    "category": "action",
+    "keywords": [
+      "open",
+      "link",
+      "外链",
+      "新标签页"
+    ]
+  },
+  {
+    "name": "play",
+    "category": "action",
+    "keywords": [
+      "start",
+      "run",
+      "启动",
+      "运行"
+    ]
+  },
+  {
+    "name": "pause",
+    "category": "action",
+    "keywords": [
+      "stop",
+      "hold",
+      "暂停",
+      "停用"
+    ]
+  },
+  {
+    "name": "eye",
+    "category": "action",
+    "keywords": [
+      "show",
+      "view",
+      "preview",
+      "查看",
+      "显示"
+    ]
+  },
+  {
+    "name": "eye-off",
+    "category": "action",
+    "keywords": [
+      "hide",
+      "mask",
+      "隐藏",
+      "密文"
+    ]
+  },
+  {
+    "name": "menu",
+    "category": "navigation",
+    "keywords": [
+      "hamburger",
+      "drawer",
+      "菜单",
+      "导航"
+    ]
+  },
+  {
+    "name": "sidebar-collapse",
+    "category": "navigation",
+    "keywords": [
+      "collapse",
+      "rail",
+      "收起侧栏",
+      "折叠"
+    ]
+  },
+  {
+    "name": "sidebar-expand",
+    "category": "navigation",
+    "keywords": [
+      "expand",
+      "rail",
+      "展开侧栏"
+    ]
+  },
+  {
+    "name": "grid",
+    "category": "navigation",
+    "keywords": [
+      "cards",
+      "dashboard",
+      "卡片",
+      "网格"
+    ]
+  },
+  {
+    "name": "list",
+    "category": "navigation",
+    "keywords": [
+      "rows",
+      "table",
+      "列表"
+    ]
+  },
+  {
+    "name": "chevron-down",
+    "category": "navigation",
+    "keywords": [
+      "arrow",
+      "dropdown",
+      "向下",
+      "展开"
+    ]
+  },
+  {
+    "name": "chevron-up",
+    "category": "navigation",
+    "keywords": [
+      "arrow",
+      "collapse",
+      "向上",
+      "收起"
+    ]
+  },
+  {
+    "name": "chevron-left",
+    "category": "navigation",
+    "keywords": [
+      "prev",
+      "back",
+      "上一页",
+      "向左"
+    ]
+  },
+  {
+    "name": "chevron-right",
+    "category": "navigation",
+    "keywords": [
+      "next",
+      "forward",
+      "下一页",
+      "向右"
+    ]
+  },
+  {
+    "name": "arrow-left",
+    "category": "navigation",
+    "keywords": [
+      "back",
+      "return",
+      "返回"
+    ]
+  },
+  {
+    "name": "check-circle",
+    "category": "status",
+    "keywords": [
+      "success",
+      "verified",
+      "成功",
+      "正常"
+    ]
+  },
+  {
+    "name": "x-circle",
+    "category": "status",
+    "keywords": [
+      "error",
+      "failed",
+      "banned",
+      "错误",
+      "失败",
+      "封禁"
+    ]
+  },
+  {
+    "name": "alert",
+    "category": "status",
+    "keywords": [
+      "warning",
+      "danger",
+      "告警",
+      "警告"
+    ]
+  },
+  {
+    "name": "info",
+    "category": "status",
+    "keywords": [
+      "help",
+      "detail",
+      "提示",
+      "详情"
+    ]
+  },
+  {
+    "name": "loader",
+    "category": "status",
+    "keywords": [
+      "spinner",
+      "loading",
+      "加载"
+    ]
+  },
+  {
+    "name": "clock",
+    "category": "status",
+    "keywords": [
+      "time",
+      "schedule",
+      "cron",
+      "时间",
+      "定时"
+    ]
+  },
+  {
+    "name": "history",
+    "category": "status",
+    "keywords": [
+      "audit",
+      "activity",
+      "log",
+      "历史",
+      "日志"
+    ]
+  },
+  {
+    "name": "bell",
+    "category": "status",
+    "keywords": [
+      "notification",
+      "notify",
+      "通知",
+      "提醒"
+    ]
+  },
+  {
+    "name": "zap",
+    "category": "status",
+    "keywords": [
+      "fast",
+      "trigger",
+      "action",
+      "触发",
+      "闪电"
+    ]
+  },
+  {
+    "name": "sparkles",
+    "category": "status",
+    "keywords": [
+      "highlight",
+      "feature",
+      "亮点"
+    ]
+  },
+  {
+    "name": "shield",
+    "category": "security",
+    "keywords": [
+      "security",
+      "protect",
+      "安全",
+      "防护"
+    ]
+  },
+  {
+    "name": "shield-check",
+    "category": "security",
+    "keywords": [
+      "verified",
+      "mfa",
+      "sso",
+      "安全验证"
+    ]
+  },
+  {
+    "name": "lock",
+    "category": "security",
+    "keywords": [
+      "password",
+      "private",
+      "auth",
+      "锁定",
+      "密码"
+    ]
+  },
+  {
+    "name": "unlock",
+    "category": "security",
+    "keywords": [
+      "open",
+      "unban",
+      "解锁"
+    ]
+  },
+  {
+    "name": "key",
+    "category": "security",
+    "keywords": [
+      "token",
+      "secret",
+      "passkey",
+      "密钥",
+      "令牌"
+    ]
+  },
+  {
+    "name": "login",
+    "category": "security",
+    "keywords": [
+      "signin",
+      "enter",
+      "登录"
+    ]
+  },
+  {
+    "name": "logout",
+    "category": "security",
+    "keywords": [
+      "signout",
+      "exit",
+      "退出",
+      "登出"
+    ]
+  },
+  {
+    "name": "user",
+    "category": "security",
+    "keywords": [
+      "profile",
+      "account",
+      "用户",
+      "个人"
+    ]
+  },
+  {
+    "name": "users",
+    "category": "security",
+    "keywords": [
+      "team",
+      "group",
+      "members",
+      "用户管理",
+      "成员"
+    ]
+  },
+  {
+    "name": "settings",
+    "category": "system",
+    "keywords": [
+      "config",
+      "gear",
+      "设置",
+      "配置"
+    ]
+  },
+  {
+    "name": "server",
+    "category": "system",
+    "keywords": [
+      "node",
+      "host",
+      "gateway",
+      "节点",
+      "服务器"
+    ]
+  },
+  {
+    "name": "database",
+    "category": "system",
+    "keywords": [
+      "storage",
+      "db",
+      "sql",
+      "数据库",
+      "存储"
+    ]
+  },
+  {
+    "name": "globe",
+    "category": "system",
+    "keywords": [
+      "web",
+      "site",
+      "domain",
+      "i18n",
+      "域名",
+      "站点",
+      "语言"
+    ]
+  },
+  {
+    "name": "terminal",
+    "category": "system",
+    "keywords": [
+      "console",
+      "shell",
+      "cli",
+      "终端",
+      "命令"
+    ]
+  },
+  {
+    "name": "code",
+    "category": "system",
+    "keywords": [
+      "api",
+      "docs",
+      "dev",
+      "代码",
+      "文档"
+    ]
+  },
+  {
+    "name": "mail",
+    "category": "system",
+    "keywords": [
+      "email",
+      "smtp",
+      "邮箱",
+      "邮件"
+    ]
+  },
+  {
+    "name": "phone",
+    "category": "system",
+    "keywords": [
+      "mobile",
+      "sms",
+      "手机",
+      "短信"
+    ]
+  },
+  {
+    "name": "calendar",
+    "category": "system",
+    "keywords": [
+      "date",
+      "checkin",
+      "日历",
+      "签到"
+    ]
+  },
+  {
+    "name": "gift",
+    "category": "system",
+    "keywords": [
+      "reward",
+      "bonus",
+      "奖励",
+      "签到礼"
+    ]
+  },
+  {
+    "name": "wallet",
+    "category": "system",
+    "keywords": [
+      "balance",
+      "quota",
+      "billing",
+      "余额",
+      "额度"
+    ]
+  },
+  {
+    "name": "sun",
+    "category": "theme",
+    "keywords": [
+      "light",
+      "day",
+      "浅色",
+      "明亮"
+    ]
+  },
+  {
+    "name": "moon",
+    "category": "theme",
+    "keywords": [
+      "dark",
+      "night",
+      "深色",
+      "暗黑"
+    ]
+  },
+  {
+    "name": "monitor",
+    "category": "theme",
+    "keywords": [
+      "system",
+      "auto",
+      "desktop",
+      "跟随系统",
+      "桌面"
+    ]
+  }
+]
