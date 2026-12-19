@@ -216,6 +216,53 @@
   height: 20px;
 }
 
+.ak-icon-xl {
+  width: 24px;
+  height: 24px;
+}
+
+/* External icon font adapter: Material Symbols Outlined (VaultSSO / Converter compatibility) */
+.material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  overflow: hidden;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Optional FOUT guard: set data-ak-icon-font="pending" on <html> until font loads. */
+html[data-ak-icon-font="pending"] .material-symbols-outlined {
+  visibility: hidden;
+}
+
+.ak-btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.ak-btn.is-sm .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.ak-icon-btn .material-symbols-outlined,
+.ak-nav-icon .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.ak-badge .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.ak-nav-item.is-active .material-symbols-outlined,
+.ak-nav-item[aria-current="page"] .material-symbols-outlined {
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
 .ak-spin {
   animation: ak-spin 0.9s linear infinite;
 }

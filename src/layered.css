@@ -10,6 +10,7 @@
        azurekiln.base,
        azurekiln.layout,
        azurekiln.components,
+       azurekiln.icons,
        azurekiln.transitions;
 
 @import "./tokens.css" layer(azurekiln.tokens);
