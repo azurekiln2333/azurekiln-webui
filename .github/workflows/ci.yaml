@@ -50,3 +50,4 @@ jobs:
           test -s dist/azurekiln-webui-icons.css
           test -s dist/azurekiln-webui-icons.layered.css
           test -s dist/azurekiln-webui-icons.svg
+          test -s dist/azurekiln-webui-lucide-map.json

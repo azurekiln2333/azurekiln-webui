@@ -442,7 +442,7 @@ document.querySelectorAll("[data-toast]").forEach((btn) => {
 });
 
 document.getElementById("triggerInfoToast").addEventListener("click", () => {
-  showToast("样式库与 60 个实心图标已就绪，点击右上角可实时切换主题和品牌色", "success");
+  showToast("样式库与 112 个实心图标已就绪，点击右上角可实时切换主题和品牌色", "success");
 });
 
 const menuTrigger = document.getElementById("menuTrigger");
@@ -530,22 +530,23 @@ function renderIcons() {
   const filtered = iconCatalog.filter((ico) => {
     if (state.iconCat !== "all" && ico.category !== state.iconCat) return false;
     if (q) {
-      const hay = `${ico.name} ${ico.category} ${(ico.keywords || []).join(" ")}`.toLowerCase();
+      const hay = `${ico.name} ${ico.category} ${(ico.lucide || []).join(" ")} ${(ico.keywords || []).join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   if (filtered.length === 0) {
-    iconGridEl.innerHTML = `<div class="ak-empty" style="grid-column:1/-1"><div class="ak-empty-title">无匹配图标</div><p>尝试输入英文名或中文关键词。</p></div>`;
+    iconGridEl.innerHTML = `<div class="ak-empty" style="grid-column:1/-1"><div class="ak-empty-title">无匹配图标</div><p>尝试输入英文名、Lucide 名称或中文关键词。</p></div>`;
     return;
   }
 
   iconGridEl.innerHTML = filtered
     .map((ico) => {
       const spinCls = ico.name === "loader" ? " ak-spin" : "";
+      const lucideHint = ico.lucide && ico.lucide.length ? ` (Lucide: ${ico.lucide.join(", ")})` : "";
       return `
-        <button type="button" class="pv-icon-tile" data-copy-icon="${ico.name}" title="点击复制 ${ico.name}">
+        <button type="button" class="pv-icon-tile" data-copy-icon="${ico.name}" title="点击复制 ${ico.name}${lucideHint}">
           <i class="ak-ico ak-ico-${ico.name} ${state.iconSize}${spinCls}" aria-hidden="true"></i>
           <span class="pv-icon-name">${ico.name}</span>
         </button>`;
@@ -572,7 +573,7 @@ async function initIcons() {
   } catch {
     iconCatalog = [];
   }
-  const counts = { action: 0, navigation: 0, status: 0, security: 0, system: 0, theme: 0 };
+  const counts = { action: 0, navigation: 0, status: 0, security: 0, devops: 0, system: 0, theme: 0 };
   for (const ico of iconCatalog) {
     if (counts[ico.category] !== undefined) counts[ico.category] += 1;
   }
@@ -582,6 +583,7 @@ async function initIcons() {
   document.getElementById("icoCountNav").textContent = String(counts.navigation);
   document.getElementById("icoCountStatus").textContent = String(counts.status);
   document.getElementById("icoCountSec").textContent = String(counts.security);
+  document.getElementById("icoCountDevops").textContent = String(counts.devops);
   document.getElementById("icoCountSys").textContent = String(counts.system);
   document.getElementById("icoCountTheme").textContent = String(counts.theme);
   renderIcons();

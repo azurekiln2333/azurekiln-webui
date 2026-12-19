@@ -21,9 +21,10 @@ src/
 ├── transitions.css    # 层 5：通用过渡动画（兼容 Vue <Transition name="ak-*">）与减弱动效处理
 ├── index.css          # 标准总入口
 ├── layered.css        # @layer azurekiln 总入口（防止宿主覆盖冲突）
-├── icons.css          # 按需图标包：60 个 gateway-checkin 同款 24px 实心图标（纯 CSS mask-image）
+├── icons.css          # 按需图标包：112 个 gateway-checkin 同款 24px 实心图标（纯 CSS mask-image）
 ├── icons.layered.css  # @layer azurekiln.icons 分层图标入口
-└── icons.svg          # 同一份源生成的 SVG Sprite 图标集
+├── icons.svg          # 同一份源生成的 SVG Sprite 图标集
+└── lucide-map.json    # Lucide 名称 -> ak-ico 名称映射表（方便历史项目一键迁移）
 ```
 
 ## 安装与版本锁定（SemVer）
@@ -52,7 +53,7 @@ npm install @azurekiln/webui@0.2.0
 
 - `azurekiln-webui.css`（标准单文件）
 - `azurekiln-webui.layered.css`（带 `@layer azurekiln.*` 的单文件）
-- `azurekiln-webui-icons.css` / `azurekiln-webui-icons.layered.css` / `azurekiln-webui-icons.svg`（按需实心图标包）
+- `azurekiln-webui-icons.css` / `azurekiln-webui-icons.layered.css` / `azurekiln-webui-icons.svg` / `azurekiln-webui-lucide-map.json`（按需实心图标包与 Lucide 映射）
 
 ```html
 <link rel="stylesheet" href="/vendor/azurekiln-webui.layered.css" />
@@ -65,7 +66,7 @@ npm install @azurekiln/webui@0.2.0
 
 ```css
 @import "@azurekiln/webui/layered.css";
-@import "@azurekiln/webui/icons.layered.css"; /* 可选：内置 60 个实心图标 */
+@import "@azurekiln/webui/icons.layered.css"; /* 可选：内置 112 个实心图标 */
 ```
 
 ### 方式 B：标准总入口
@@ -85,9 +86,9 @@ npm install @azurekiln/webui@0.2.0
 
 ## 图标体系（内置实心包 + 外部图标库兼容）
 
-### 1. 内置实心图标包（gateway-checkin 风格，60 个高频图标）
+### 1. 内置实心图标包（gateway-checkin 风格，112 个高频图标）
 
-零字体文件、零外网依赖，通过 `currentColor` 自动跟随明暗主题与品牌色：
+全覆盖 `gateway-checkin`、`komodo-panel`、`vaultsso` 与 `converter` 全部后台图标需求，附带 `@azurekiln/webui/lucide-map.json` 映射表。零字体文件、零外网依赖，通过 `currentColor` 自动跟随明暗主题与品牌色：
 
 ```html
 <!-- CSS Mask 方式（需引入 icons.css 或 icons.layered.css） -->

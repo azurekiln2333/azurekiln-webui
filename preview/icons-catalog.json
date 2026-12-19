@@ -2,6 +2,9 @@
   {
     "name": "plus",
     "category": "action",
+    "lucide": [
+      "Plus"
+    ],
     "keywords": [
       "add",
       "create",
@@ -11,8 +14,36 @@
     ]
   },
   {
+    "name": "plus-circle",
+    "category": "action",
+    "lucide": [
+      "PlusCircle"
+    ],
+    "keywords": [
+      "add",
+      "create",
+      "新增"
+    ]
+  },
+  {
+    "name": "minus-circle",
+    "category": "action",
+    "lucide": [
+      "MinusCircle"
+    ],
+    "keywords": [
+      "remove",
+      "subtract",
+      "移除",
+      "减少"
+    ]
+  },
+  {
     "name": "x",
     "category": "action",
+    "lucide": [
+      "X"
+    ],
     "keywords": [
       "close",
       "cancel",
@@ -24,6 +55,9 @@
   {
     "name": "check",
     "category": "action",
+    "lucide": [
+      "Check"
+    ],
     "keywords": [
       "ok",
       "done",
@@ -35,16 +69,26 @@
   {
     "name": "refresh",
     "category": "action",
+    "lucide": [
+      "RefreshCw",
+      "RefreshCcw",
+      "RotateCcw"
+    ],
     "keywords": [
       "reload",
       "sync",
+      "reset",
       "刷新",
-      "同步"
+      "同步",
+      "重置"
     ]
   },
   {
     "name": "search",
     "category": "action",
+    "lucide": [
+      "Search"
+    ],
     "keywords": [
       "find",
       "query",
@@ -55,6 +99,9 @@
   {
     "name": "filter",
     "category": "action",
+    "lucide": [
+      "Filter"
+    ],
     "keywords": [
       "funnel",
       "筛选",
@@ -64,6 +111,9 @@
   {
     "name": "edit",
     "category": "action",
+    "lucide": [
+      "Pencil"
+    ],
     "keywords": [
       "pencil",
       "modify",
@@ -72,8 +122,23 @@
     ]
   },
   {
+    "name": "save",
+    "category": "action",
+    "lucide": [
+      "Save"
+    ],
+    "keywords": [
+      "disk",
+      "write",
+      "保存"
+    ]
+  },
+  {
     "name": "trash",
     "category": "action",
+    "lucide": [
+      "Trash2"
+    ],
     "keywords": [
       "delete",
       "remove",
@@ -84,6 +149,9 @@
   {
     "name": "copy",
     "category": "action",
+    "lucide": [
+      "Copy"
+    ],
     "keywords": [
       "clipboard",
       "duplicate",
@@ -93,6 +161,9 @@
   {
     "name": "download",
     "category": "action",
+    "lucide": [
+      "Download"
+    ],
     "keywords": [
       "export",
       "save",
@@ -103,6 +174,9 @@
   {
     "name": "upload",
     "category": "action",
+    "lucide": [
+      "Upload"
+    ],
     "keywords": [
       "import",
       "上传",
@@ -112,6 +186,9 @@
   {
     "name": "more",
     "category": "action",
+    "lucide": [
+      "MoreHorizontal"
+    ],
     "keywords": [
       "ellipsis",
       "menu",
@@ -121,6 +198,9 @@
   {
     "name": "external",
     "category": "action",
+    "lucide": [
+      "ExternalLink"
+    ],
     "keywords": [
       "open",
       "link",
@@ -129,8 +209,37 @@
     ]
   },
   {
+    "name": "link",
+    "category": "action",
+    "lucide": [
+      "Link2"
+    ],
+    "keywords": [
+      "chain",
+      "bind",
+      "关联",
+      "链接"
+    ]
+  },
+  {
+    "name": "unlink",
+    "category": "action",
+    "lucide": [
+      "Unlink"
+    ],
+    "keywords": [
+      "disconnect",
+      "unbind",
+      "解绑",
+      "断开"
+    ]
+  },
+  {
     "name": "play",
     "category": "action",
+    "lucide": [
+      "Play"
+    ],
     "keywords": [
       "start",
       "run",
@@ -139,18 +248,48 @@
     ]
   },
   {
+    "name": "play-circle",
+    "category": "action",
+    "lucide": [
+      "PlayCircle"
+    ],
+    "keywords": [
+      "action",
+      "trigger",
+      "执行",
+      "动作"
+    ]
+  },
+  {
     "name": "pause",
     "category": "action",
+    "lucide": [
+      "Pause"
+    ],
     "keywords": [
-      "stop",
       "hold",
-      "暂停",
-      "停用"
+      "suspend",
+      "暂停"
+    ]
+  },
+  {
+    "name": "stop",
+    "category": "action",
+    "lucide": [
+      "Square"
+    ],
+    "keywords": [
+      "halt",
+      "terminate",
+      "停止"
     ]
   },
   {
     "name": "eye",
     "category": "action",
+    "lucide": [
+      "Eye"
+    ],
     "keywords": [
       "show",
       "view",
@@ -162,6 +301,9 @@
   {
     "name": "eye-off",
     "category": "action",
+    "lucide": [
+      "EyeOff"
+    ],
     "keywords": [
       "hide",
       "mask",
@@ -170,8 +312,24 @@
     ]
   },
   {
+    "name": "scan",
+    "category": "action",
+    "lucide": [
+      "ScanLine"
+    ],
+    "keywords": [
+      "detect",
+      "inspect",
+      "扫描",
+      "检测"
+    ]
+  },
+  {
     "name": "menu",
     "category": "navigation",
+    "lucide": [
+      "Menu"
+    ],
     "keywords": [
       "hamburger",
       "drawer",
@@ -182,6 +340,9 @@
   {
     "name": "sidebar-collapse",
     "category": "navigation",
+    "lucide": [
+      "PanelLeftClose"
+    ],
     "keywords": [
       "collapse",
       "rail",
@@ -192,6 +353,9 @@
   {
     "name": "sidebar-expand",
     "category": "navigation",
+    "lucide": [
+      "PanelLeftOpen"
+    ],
     "keywords": [
       "expand",
       "rail",
@@ -199,11 +363,27 @@
     ]
   },
   {
+    "name": "dashboard",
+    "category": "navigation",
+    "lucide": [
+      "LayoutDashboard"
+    ],
+    "keywords": [
+      "overview",
+      "home",
+      "概览",
+      "仪表盘"
+    ]
+  },
+  {
     "name": "grid",
     "category": "navigation",
+    "lucide": [
+      "LayoutGrid"
+    ],
     "keywords": [
       "cards",
-      "dashboard",
+      "tiles",
       "卡片",
       "网格"
     ]
@@ -211,17 +391,33 @@
   {
     "name": "list",
     "category": "navigation",
+    "lucide": [
+      "List"
+    ],
     "keywords": [
       "rows",
-      "table",
       "列表"
+    ]
+  },
+  {
+    "name": "table",
+    "category": "navigation",
+    "lucide": [
+      "Table2"
+    ],
+    "keywords": [
+      "spreadsheet",
+      "columns",
+      "表格"
     ]
   },
   {
     "name": "chevron-down",
     "category": "navigation",
+    "lucide": [
+      "ChevronDown"
+    ],
     "keywords": [
-      "arrow",
       "dropdown",
       "向下",
       "展开"
@@ -230,8 +426,10 @@
   {
     "name": "chevron-up",
     "category": "navigation",
+    "lucide": [
+      "ChevronUp"
+    ],
     "keywords": [
-      "arrow",
       "collapse",
       "向上",
       "收起"
@@ -240,9 +438,11 @@
   {
     "name": "chevron-left",
     "category": "navigation",
+    "lucide": [
+      "ChevronLeft"
+    ],
     "keywords": [
       "prev",
-      "back",
       "上一页",
       "向左"
     ]
@@ -250,16 +450,34 @@
   {
     "name": "chevron-right",
     "category": "navigation",
+    "lucide": [
+      "ChevronRight"
+    ],
     "keywords": [
       "next",
-      "forward",
       "下一页",
       "向右"
     ]
   },
   {
+    "name": "chevrons-up-down",
+    "category": "navigation",
+    "lucide": [
+      "ChevronsUpDown"
+    ],
+    "keywords": [
+      "sort",
+      "select",
+      "排序",
+      "切换"
+    ]
+  },
+  {
     "name": "arrow-left",
     "category": "navigation",
+    "lucide": [
+      "ArrowLeft"
+    ],
     "keywords": [
       "back",
       "return",
@@ -267,8 +485,52 @@
     ]
   },
   {
+    "name": "arrow-up",
+    "category": "navigation",
+    "lucide": [
+      "ArrowUp"
+    ],
+    "keywords": [
+      "asc",
+      "top",
+      "上移",
+      "升序"
+    ]
+  },
+  {
+    "name": "arrow-down",
+    "category": "navigation",
+    "lucide": [
+      "ArrowDown"
+    ],
+    "keywords": [
+      "desc",
+      "bottom",
+      "下移",
+      "降序"
+    ]
+  },
+  {
+    "name": "arrow-left-right",
+    "category": "navigation",
+    "lucide": [
+      "ArrowLeftRight"
+    ],
+    "keywords": [
+      "swap",
+      "transfer",
+      "sync",
+      "双向",
+      "同步"
+    ]
+  },
+  {
     "name": "check-circle",
     "category": "status",
+    "lucide": [
+      "CheckCircle2",
+      "CheckCircle"
+    ],
     "keywords": [
       "success",
       "verified",
@@ -279,6 +541,9 @@
   {
     "name": "x-circle",
     "category": "status",
+    "lucide": [
+      "XCircle"
+    ],
     "keywords": [
       "error",
       "failed",
@@ -289,8 +554,41 @@
     ]
   },
   {
+    "name": "ban",
+    "category": "status",
+    "lucide": [
+      "CircleSlash",
+      "Ban"
+    ],
+    "keywords": [
+      "disabled",
+      "block",
+      "forbid",
+      "禁用",
+      "禁止"
+    ]
+  },
+  {
+    "name": "circle",
+    "category": "status",
+    "lucide": [
+      "Circle"
+    ],
+    "keywords": [
+      "dot",
+      "idle",
+      "unchecked",
+      "空闲",
+      "状态点"
+    ]
+  },
+  {
     "name": "alert",
     "category": "status",
+    "lucide": [
+      "TriangleAlert",
+      "CircleAlert"
+    ],
     "keywords": [
       "warning",
       "danger",
@@ -301,16 +599,35 @@
   {
     "name": "info",
     "category": "status",
+    "lucide": [
+      "Info"
+    ],
     "keywords": [
-      "help",
       "detail",
       "提示",
       "详情"
     ]
   },
   {
+    "name": "help-circle",
+    "category": "status",
+    "lucide": [
+      "HelpCircle",
+      "CircleHelp"
+    ],
+    "keywords": [
+      "question",
+      "unknown",
+      "帮助",
+      "未知"
+    ]
+  },
+  {
     "name": "loader",
     "category": "status",
+    "lucide": [
+      "Loader2"
+    ],
     "keywords": [
       "spinner",
       "loading",
@@ -320,6 +637,9 @@
   {
     "name": "clock",
     "category": "status",
+    "lucide": [
+      "Clock"
+    ],
     "keywords": [
       "time",
       "schedule",
@@ -331,6 +651,9 @@
   {
     "name": "history",
     "category": "status",
+    "lucide": [
+      "History"
+    ],
     "keywords": [
       "audit",
       "activity",
@@ -342,16 +665,23 @@
   {
     "name": "bell",
     "category": "status",
+    "lucide": [
+      "Bell"
+    ],
     "keywords": [
       "notification",
+      "alerter",
       "notify",
       "通知",
-      "提醒"
+      "告警器"
     ]
   },
   {
     "name": "zap",
     "category": "status",
+    "lucide": [
+      "Zap"
+    ],
     "keywords": [
       "fast",
       "trigger",
@@ -363,6 +693,9 @@
   {
     "name": "sparkles",
     "category": "status",
+    "lucide": [
+      "Sparkles"
+    ],
     "keywords": [
       "highlight",
       "feature",
@@ -372,6 +705,9 @@
   {
     "name": "shield",
     "category": "security",
+    "lucide": [
+      "Shield"
+    ],
     "keywords": [
       "security",
       "protect",
@@ -382,6 +718,9 @@
   {
     "name": "shield-check",
     "category": "security",
+    "lucide": [
+      "ShieldCheck"
+    ],
     "keywords": [
       "verified",
       "mfa",
@@ -390,8 +729,23 @@
     ]
   },
   {
+    "name": "shield-alert",
+    "category": "security",
+    "lucide": [
+      "ShieldAlert"
+    ],
+    "keywords": [
+      "risk",
+      "security-warning",
+      "安全告警"
+    ]
+  },
+  {
     "name": "lock",
     "category": "security",
+    "lucide": [
+      "Lock"
+    ],
     "keywords": [
       "password",
       "private",
@@ -403,6 +757,9 @@
   {
     "name": "unlock",
     "category": "security",
+    "lucide": [
+      "Unlock"
+    ],
     "keywords": [
       "open",
       "unban",
@@ -412,6 +769,10 @@
   {
     "name": "key",
     "category": "security",
+    "lucide": [
+      "Key",
+      "KeyRound"
+    ],
     "keywords": [
       "token",
       "secret",
@@ -421,8 +782,38 @@
     ]
   },
   {
+    "name": "fingerprint",
+    "category": "security",
+    "lucide": [
+      "Fingerprint"
+    ],
+    "keywords": [
+      "passkey",
+      "webauthn",
+      "biometric",
+      "指纹",
+      "通行密钥"
+    ]
+  },
+  {
+    "name": "qrcode",
+    "category": "security",
+    "lucide": [
+      "QrCode"
+    ],
+    "keywords": [
+      "totp",
+      "2fa",
+      "mfa",
+      "二维码"
+    ]
+  },
+  {
     "name": "login",
     "category": "security",
+    "lucide": [
+      "LogIn"
+    ],
     "keywords": [
       "signin",
       "enter",
@@ -432,6 +823,9 @@
   {
     "name": "logout",
     "category": "security",
+    "lucide": [
+      "LogOut"
+    ],
     "keywords": [
       "signout",
       "exit",
@@ -442,6 +836,9 @@
   {
     "name": "user",
     "category": "security",
+    "lucide": [
+      "User"
+    ],
     "keywords": [
       "profile",
       "account",
@@ -452,6 +849,9 @@
   {
     "name": "users",
     "category": "security",
+    "lucide": [
+      "Users"
+    ],
     "keywords": [
       "team",
       "group",
@@ -461,18 +861,37 @@
     ]
   },
   {
-    "name": "settings",
-    "category": "system",
+    "name": "user-plus",
+    "category": "security",
+    "lucide": [
+      "UserPlus"
+    ],
     "keywords": [
-      "config",
-      "gear",
-      "设置",
-      "配置"
+      "invite",
+      "add-user",
+      "新增用户",
+      "邀请"
+    ]
+  },
+  {
+    "name": "user-x",
+    "category": "security",
+    "lucide": [
+      "UserX"
+    ],
+    "keywords": [
+      "ban-user",
+      "remove-user",
+      "封禁用户",
+      "移除用户"
     ]
   },
   {
     "name": "server",
-    "category": "system",
+    "category": "devops",
+    "lucide": [
+      "Server"
+    ],
     "keywords": [
       "node",
       "host",
@@ -482,8 +901,208 @@
     ]
   },
   {
+    "name": "server-crash",
+    "category": "devops",
+    "lucide": [
+      "ServerCrash"
+    ],
+    "keywords": [
+      "offline",
+      "down",
+      "故障",
+      "节点离线"
+    ]
+  },
+  {
+    "name": "layers",
+    "category": "devops",
+    "lucide": [
+      "Layers"
+    ],
+    "keywords": [
+      "stack",
+      "service",
+      "堆栈",
+      "服务层"
+    ]
+  },
+  {
+    "name": "boxes",
+    "category": "devops",
+    "lucide": [
+      "Boxes"
+    ],
+    "keywords": [
+      "builder",
+      "cluster",
+      "stacks",
+      "集群",
+      "构建器"
+    ]
+  },
+  {
+    "name": "container",
+    "category": "devops",
+    "lucide": [
+      "Container"
+    ],
+    "keywords": [
+      "docker",
+      "deployment",
+      "容器",
+      "部署"
+    ]
+  },
+  {
+    "name": "ship",
+    "category": "devops",
+    "lucide": [
+      "Ship"
+    ],
+    "keywords": [
+      "swarm",
+      "fleet",
+      "舰队"
+    ]
+  },
+  {
+    "name": "hammer",
+    "category": "devops",
+    "lucide": [
+      "Hammer"
+    ],
+    "keywords": [
+      "build",
+      "compile",
+      "构建"
+    ]
+  },
+  {
+    "name": "wrench",
+    "category": "devops",
+    "lucide": [
+      "Wrench"
+    ],
+    "keywords": [
+      "builder",
+      "tool",
+      "maintain",
+      "维护",
+      "工具"
+    ]
+  },
+  {
+    "name": "workflow",
+    "category": "devops",
+    "lucide": [
+      "Workflow"
+    ],
+    "keywords": [
+      "procedure",
+      "pipeline",
+      "流程",
+      "编排"
+    ]
+  },
+  {
+    "name": "git-branch",
+    "category": "devops",
+    "lucide": [
+      "GitBranch"
+    ],
+    "keywords": [
+      "repo",
+      "vcs",
+      "仓库",
+      "分支"
+    ]
+  },
+  {
+    "name": "rocket",
+    "category": "devops",
+    "lucide": [
+      "Rocket"
+    ],
+    "keywords": [
+      "deploy",
+      "launch",
+      "release",
+      "部署",
+      "发布"
+    ]
+  },
+  {
+    "name": "image",
+    "category": "devops",
+    "lucide": [
+      "Image"
+    ],
+    "keywords": [
+      "docker-image",
+      "picture",
+      "镜像",
+      "图片"
+    ]
+  },
+  {
+    "name": "network",
+    "category": "devops",
+    "lucide": [
+      "Network"
+    ],
+    "keywords": [
+      "subnet",
+      "topology",
+      "网络",
+      "拓扑"
+    ]
+  },
+  {
+    "name": "waypoints",
+    "category": "devops",
+    "lucide": [
+      "Waypoints"
+    ],
+    "keywords": [
+      "route",
+      "mesh",
+      "proxy",
+      "路由",
+      "网关"
+    ]
+  },
+  {
+    "name": "list-todo",
+    "category": "devops",
+    "lucide": [
+      "ListTodo"
+    ],
+    "keywords": [
+      "tasks",
+      "queue",
+      "任务",
+      "待办"
+    ]
+  },
+  {
+    "name": "list-ordered",
+    "category": "devops",
+    "lucide": [
+      "ListOrdered"
+    ],
+    "keywords": [
+      "steps",
+      "procedure",
+      "步骤",
+      "有序列表"
+    ]
+  },
+  {
     "name": "database",
-    "category": "system",
+    "category": "devops",
+    "lucide": [
+      "Database"
+    ],
     "keywords": [
       "storage",
       "db",
@@ -493,8 +1112,144 @@
     ]
   },
   {
+    "name": "hard-drive",
+    "category": "devops",
+    "lucide": [
+      "HardDrive"
+    ],
+    "keywords": [
+      "disk",
+      "volume",
+      "磁盘",
+      "卷"
+    ]
+  },
+  {
+    "name": "cpu",
+    "category": "devops",
+    "lucide": [
+      "Cpu"
+    ],
+    "keywords": [
+      "processor",
+      "compute",
+      "处理器"
+    ]
+  },
+  {
+    "name": "memory",
+    "category": "devops",
+    "lucide": [
+      "MemoryStick"
+    ],
+    "keywords": [
+      "ram",
+      "内存"
+    ]
+  },
+  {
+    "name": "activity",
+    "category": "devops",
+    "lucide": [
+      "Activity"
+    ],
+    "keywords": [
+      "pulse",
+      "metrics",
+      "health",
+      "监控",
+      "心跳"
+    ]
+  },
+  {
+    "name": "gauge",
+    "category": "devops",
+    "lucide": [
+      "Gauge"
+    ],
+    "keywords": [
+      "speed",
+      "load",
+      "rate",
+      "仪表",
+      "负载"
+    ]
+  },
+  {
+    "name": "bar-chart",
+    "category": "devops",
+    "lucide": [
+      "BarChart3"
+    ],
+    "keywords": [
+      "stats",
+      "analytics",
+      "统计",
+      "图表"
+    ]
+  },
+  {
+    "name": "terminal",
+    "category": "devops",
+    "lucide": [
+      "Terminal",
+      "SquareTerminal"
+    ],
+    "keywords": [
+      "console",
+      "shell",
+      "cli",
+      "终端",
+      "命令"
+    ]
+  },
+  {
+    "name": "code",
+    "category": "devops",
+    "lucide": [
+      "Code"
+    ],
+    "keywords": [
+      "api",
+      "docs",
+      "dev",
+      "代码",
+      "文档"
+    ]
+  },
+  {
+    "name": "braces",
+    "category": "devops",
+    "lucide": [
+      "Braces"
+    ],
+    "keywords": [
+      "json",
+      "vars",
+      "variables",
+      "变量",
+      "配置块"
+    ]
+  },
+  {
+    "name": "settings",
+    "category": "system",
+    "lucide": [
+      "Settings"
+    ],
+    "keywords": [
+      "config",
+      "gear",
+      "设置",
+      "配置"
+    ]
+  },
+  {
     "name": "globe",
     "category": "system",
+    "lucide": [
+      "Globe"
+    ],
     "keywords": [
       "web",
       "site",
@@ -506,30 +1261,101 @@
     ]
   },
   {
-    "name": "terminal",
+    "name": "github",
     "category": "system",
+    "lucide": [
+      "Github"
+    ],
     "keywords": [
-      "console",
-      "shell",
-      "cli",
-      "终端",
-      "命令"
+      "git",
+      "repo",
+      "oauth",
+      "代码托管"
     ]
   },
   {
-    "name": "code",
+    "name": "folder",
     "category": "system",
+    "lucide": [
+      "Folder"
+    ],
     "keywords": [
-      "api",
-      "docs",
-      "dev",
-      "代码",
-      "文档"
+      "directory",
+      "files",
+      "目录",
+      "文件夹"
+    ]
+  },
+  {
+    "name": "file-text",
+    "category": "system",
+    "lucide": [
+      "FileText"
+    ],
+    "keywords": [
+      "document",
+      "note",
+      "文档",
+      "文件"
+    ]
+  },
+  {
+    "name": "file-cog",
+    "category": "system",
+    "lucide": [
+      "FileCog"
+    ],
+    "keywords": [
+      "config-file",
+      "toml",
+      "yaml",
+      "配置文件"
+    ]
+  },
+  {
+    "name": "file-edit",
+    "category": "system",
+    "lucide": [
+      "FilePen"
+    ],
+    "keywords": [
+      "edit-file",
+      "toml",
+      "编辑文件"
+    ]
+  },
+  {
+    "name": "scroll-text",
+    "category": "system",
+    "lucide": [
+      "ScrollText"
+    ],
+    "keywords": [
+      "logs",
+      "audit",
+      "script",
+      "日志",
+      "脚本"
+    ]
+  },
+  {
+    "name": "template",
+    "category": "system",
+    "lucide": [
+      "LayoutTemplate"
+    ],
+    "keywords": [
+      "preset",
+      "blueprint",
+      "模板"
     ]
   },
   {
     "name": "mail",
     "category": "system",
+    "lucide": [
+      "Mail"
+    ],
     "keywords": [
       "email",
       "smtp",
@@ -540,6 +1366,10 @@
   {
     "name": "phone",
     "category": "system",
+    "lucide": [
+      "Smartphone",
+      "Phone"
+    ],
     "keywords": [
       "mobile",
       "sms",
@@ -550,6 +1380,9 @@
   {
     "name": "calendar",
     "category": "system",
+    "lucide": [
+      "Calendar"
+    ],
     "keywords": [
       "date",
       "checkin",
@@ -558,8 +1391,24 @@
     ]
   },
   {
+    "name": "calendar-clock",
+    "category": "system",
+    "lucide": [
+      "CalendarClock"
+    ],
+    "keywords": [
+      "schedule",
+      "cron",
+      "定时任务",
+      "计划任务"
+    ]
+  },
+  {
     "name": "gift",
     "category": "system",
+    "lucide": [
+      "Gift"
+    ],
     "keywords": [
       "reward",
       "bonus",
@@ -570,6 +1419,9 @@
   {
     "name": "wallet",
     "category": "system",
+    "lucide": [
+      "Wallet"
+    ],
     "keywords": [
       "balance",
       "quota",
@@ -581,6 +1433,9 @@
   {
     "name": "sun",
     "category": "theme",
+    "lucide": [
+      "Sun"
+    ],
     "keywords": [
       "light",
       "day",
@@ -591,6 +1446,9 @@
   {
     "name": "moon",
     "category": "theme",
+    "lucide": [
+      "Moon"
+    ],
     "keywords": [
       "dark",
       "night",
@@ -601,6 +1459,9 @@
   {
     "name": "monitor",
     "category": "theme",
+    "lucide": [
+      "Monitor"
+    ],
     "keywords": [
       "system",
       "auto",

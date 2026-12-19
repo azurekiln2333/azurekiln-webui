@@ -9,13 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Optional built-in solid icon pack (60 icons on a 24px grid matching `azurekiln-gateway-checkin` style), generated from a single source (`scripts/icons-data.mjs`):
+- Optional built-in solid icon pack (112 icons on a 24px grid matching `azurekiln-gateway-checkin` style, covering 100% of `gateway-checkin` and `komodo-panel` icon needs), generated from a single source (`scripts/icons-data.mjs`):
   - `src/icons.css`: pure CSS `mask-image` icons (`.ak-ico.ak-ico-*`) inheriting `currentColor` with auto-sizing inside buttons, nav items, and badges.
   - `src/icons.layered.css`: `@layer azurekiln.icons` entrypoint.
   - `src/icons.svg`: matching SVG sprite sheet (`#ak-*`).
+  - `src/lucide-map.json`: `LucideName -> ak-ico` mapping JSON for automated migration from `lucide-vue-next`.
 - External icon adapters in `src/base.css` for `.ak-icon*` (Lucide / inline SVG) and `.material-symbols-outlined` (aligned sizes, active-nav `FILL 1`, and optional `data-ak-icon-font="pending"` FOUT guard).
-- Interactive icon browser in `preview/` with category stat chips, keyword search, size selector, and one-click CSS/SVG snippet copy.
-- Release bundle outputs for `azurekiln-webui-icons.css`, `azurekiln-webui-icons.layered.css`, and `azurekiln-webui-icons.svg`.
+- Interactive icon browser in `preview/` with category stat chips, Lucide alias + keyword search, size selector, and one-click CSS/SVG snippet copy.
+- Release bundle outputs for `azurekiln-webui-icons.css`, `azurekiln-webui-icons.layered.css`, `azurekiln-webui-icons.svg`, and `azurekiln-webui-lucide-map.json`.
 
 ### Fixed
 
