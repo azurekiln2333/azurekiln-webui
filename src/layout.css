@@ -27,6 +27,7 @@
 .ak-no-anim .ak-layout,
 .ak-no-anim .ak-sidebar,
 .ak-no-anim .ak-nav-item,
+.ak-no-anim .ak-nav-icon,
 .ak-no-anim .ak-nav-label,
 .ak-no-anim .ak-nav-count,
 .ak-no-anim .ak-nav-caption,
@@ -34,6 +35,7 @@
 .ak-app.is-no-anim .ak-layout,
 .ak-app.is-no-anim .ak-sidebar,
 .ak-app.is-no-anim .ak-nav-item,
+.ak-app.is-no-anim .ak-nav-icon,
 .ak-app.is-no-anim .ak-nav-label,
 .ak-app.is-no-anim .ak-nav-count,
 .ak-app.is-no-anim .ak-nav-caption,
@@ -243,8 +245,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--ak-motion-base) var(--ak-ease),
-    color var(--ak-motion-base) var(--ak-ease),
+    background-color var(--ak-motion-shell) ease,
+    color var(--ak-motion-shell) ease,
     gap var(--ak-motion-shell) var(--ak-ease-out),
     padding var(--ak-motion-shell) var(--ak-ease-out);
 }
@@ -271,6 +273,7 @@
   height: 20px;
   color: var(--ak-muted);
   font-size: 20px;
+  transition: color var(--ak-motion-shell) ease;
 }
 
 .ak-nav-item.is-active .ak-nav-icon,
@@ -813,6 +816,7 @@ html.ak-modal-open .ak-inset {
   .ak-layout,
   .ak-sidebar,
   .ak-nav-item,
+  .ak-nav-icon,
   .ak-nav-label,
   .ak-nav-count,
   .ak-nav-trail,

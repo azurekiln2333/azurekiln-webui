@@ -52,18 +52,44 @@
   transform: translateY(0) scale(1);
 }
 
-/* ---------- route-fade ---------- */
+/* ---------- route-fade ----------
+ *
+ * Quick fade-out, then a slightly longer fade + rise. Both halves scale with
+ * --ak-motion-page and add up to twice its value.
+ *
+ * Vue:   <Transition name="ak-route-fade" mode="out-in">
+ * HTML:  put .ak-route-fade on every page panel and toggle its `hidden` attribute
+ *        (or display). The entering panel animates by itself via @starting-style;
+ *        browsers without @starting-style switch instantly.
+ */
 
-.ak-route-fade-enter-active,
-.ak-route-fade-leave-active {
+.ak-route-fade,
+.ak-route-fade-enter-active {
   transition:
-    opacity var(--ak-motion-page) ease,
-    transform var(--ak-motion-page) ease;
+    opacity calc(var(--ak-motion-page) * 1.4) ease-out,
+    transform calc(var(--ak-motion-page) * 1.4) var(--ak-ease-out);
+}
+
+.ak-route-fade-leave-active {
+  transition: opacity calc(var(--ak-motion-page) * 0.6) ease-in;
 }
 
 .ak-route-fade-enter-from {
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(10px);
+}
+
+@starting-style {
+  .ak-route-fade {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* First-paint guard: the initially visible panel appears without motion. */
+.ak-no-anim .ak-route-fade,
+.ak-app.is-no-anim .ak-route-fade {
+  transition: none;
 }
 
 .ak-route-fade-leave-to {
@@ -190,6 +216,7 @@
   .ak-modal-pop-leave-active,
   .ak-modal-pop-enter-active .ak-modal,
   .ak-modal-pop-leave-active .ak-modal,
+  .ak-route-fade,
   .ak-route-fade-enter-active,
   .ak-route-fade-leave-active,
   .ak-tab-fade-enter-active,
