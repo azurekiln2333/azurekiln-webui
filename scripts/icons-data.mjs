@@ -200,14 +200,14 @@ export const ICONS = [
     category: "navigation",
     lucide: ["PanelLeftClose"],
     keywords: ["collapse", "rail", "收起侧栏", "折叠"],
-    paths: ["M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h4V5H4zm6 0v14h10V5H10zm6.3 3.3L12.6 12l3.7 3.7 1.4-1.4-2.3-2.3 2.3-2.3-1.4-1.4z"]
+    paths: ["M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM10 6v12h9a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-9z"]
   },
   {
     name: "sidebar-expand",
     category: "navigation",
     lucide: ["PanelLeftOpen"],
     keywords: ["expand", "rail", "展开侧栏"],
-    paths: ["M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h4V5H4zm6 0v14h10V5H10zm3.7 3.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 3.7-3.7-3.7-3.7z"]
+    paths: ["M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM5 6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3V6H5zM10 6v12h9a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-9z"]
   },
   {
     name: "dashboard",
