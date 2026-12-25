@@ -5,6 +5,19 @@ All notable changes to `@azurekiln/webui` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `.ak-route-fade` for plain HTML: put it on each page panel and toggle `hidden`; the entering panel fades in and rises via `@starting-style`, with no script needed. Browsers without `@starting-style` switch instantly.
+
+### Changed
+
+- `ak-route-fade-*` is now visible: a quick fade-out followed by a fade-in with a 10px rise. Class names, `--ak-motion-page`, and the total `mode="out-in"` duration are unchanged.
+- Sidebar nav items ease their background, text, and icon color over `--ak-motion-shell` when the selection changes.
+- Redrew the `sidebar-collapse` and `sidebar-expand` icons as a rounded panel without the arrow: a filled left column while the sidebar is open, an outlined one while it is collapsed.
+- Preview page switching uses `.ak-route-fade`.
+
 ## [0.2.0] - 2026-12-20
 
 ### Added
